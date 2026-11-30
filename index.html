@@ -1,0 +1,288 @@
+<!-- index.html · VER 6.1 · 完整替换 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>街头烈拳 STREET FURY · VER 6.2 · 锦标赛纪元</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">街头烈拳<span>STREET FURY · VER 6.2</span></div>
+    <div class="top-actions">
+      <button class="tbtn" id="btnStoryTop">🐉 世界观</button>
+      <button class="tbtn" id="btnAchTop">🎖️ 成就</button>
+      <button class="tbtn" id="btnGuideTop">📖 招式表 <em>H</em></button>
+      <button class="tbtn hidden" id="btnPauseTop">⏸ 暂停 <em>SPACE</em></button>
+      <button class="tbtn" id="btnSound">🔊 音效 ON</button>
+      <button class="tbtn" id="btnFull">⛶ 全屏 <em>F11</em></button>
+    </div>
+  </header>
+
+  <div id="stageWrap"><div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="grain"></div><div id="scanlines"></div>
+
+    <!-- ============ 标题 ============ -->
+    <section class="screen active" id="scrTitle">
+        <div id="demoBadge">XUWENLEI</div>
+      <div class="logo-cn anim-1">街头烈拳</div>
+      <div class="logo-en anim-1">STREET FURY</div>
+      <div class="tagline anim-2">锦标赛纪元 · 八张地图 · 全指令扩展 · 精准防御</div>
+      <div class="title-menu anim-3">
+        <button class="mcard hero" id="btnStart"><span class="mi">🥊</span><span><span class="mt">开始对战</span><span class="md">单人挑战 · 12 位斗士 · 三局两胜</span></span><span class="mk">ENTER</span></button>
+        <button class="mcard gold" id="btnTournament"><span class="mi">🏆</span><span><span class="mt">锦标赛</span><span class="md">8 / 16 人淘汰赛 · 可观战可跳过 · 角逐冠军</span></span><span class="mk">TOURNAMENT</span></button>
+        <button class="mcard cyan" id="btnGauntlet"><span class="mi">👑</span><span><span class="mt">连战闯关</span><span class="md">11 关车轮战 · 解锁双许文磊</span></span><span class="mk">GAUNTLET</span></button>
+        <button class="mcard" id="btnTeam"><span class="mi">🛡️</span><span><span class="mt">3v3 组队赛</span><span class="md">各选 3 人 · 接力对战</span></span><span class="mk">TEAM</span></button>
+        <button class="mcard" id="btnGuideTitle"><span class="mi">📖</span><span><span class="mt">招式指南</span><span class="md">键位 · 新指令 · 防御</span></span><span class="mk">H</span></button>
+        <button class="mcard" id="btnStory"><span class="mi">🐉</span><span><span class="mt">世界观故事</span><span class="md">龙皇创世录</span></span><span class="mk">LORE</span></button>
+        <button class="mcard" id="btnAch"><span class="mi">🎖️</span><span><span class="mt">成就殿堂</span><span class="md">解锁进度与称号 <b id="achCount">0/23</b></span></span><span class="mk">HALL</span></button>
+      </div>
+      <div class="stats-row anim-4">
+        <div class="stat-card"><b id="stWins">0</b><span>胜场 WINS</span></div>
+        <div class="stat-card"><b id="stCombo">0</b><span>最高连击 COMBO</span></div>
+        <div class="stat-card"><b id="stPoints">0</b><span>段位积分 POINTS</span></div>
+        <div class="stat-card rank"><b id="stRank">新手</b><span>当前段位 RANK</span></div>
+      </div>
+      <div id="unlockBar" class="anim-4">🔒 通关「连战闯关」11 关，解锁 创世神 & 完全体·许文磊</div>
+      <div class="title-foot">键盘 + 鼠标 · 空格暂停 · Q 防御 · E/Shift 奔跑 · 双击前进冲刺 · F11 全屏</div>
+      <div class="ver">VER 6.1 · TOURNAMENT EPOCH</div>
+    </section>
+
+    <!-- ============ 选人 ============ -->
+    <section class="screen" id="scrSelect">
+      <div class="sel-head">
+        <button class="tbtn" id="btnSelBack">◀ 返回</button>
+        <div class="sel-title" id="selTitle">选择斗士 <span>CHOOSE YOUR FIGHTER</span></div>
+        <div style="width:76px"></div>
+      </div>
+      <div class="sel-main">
+        <div class="roster" id="roster"></div>
+        <div class="preview">
+          <canvas id="pvCanvas" width="560" height="336"></canvas>
+          <div class="pv-name" id="pvName"></div>
+          <div class="pv-style" id="pvStyle"></div>
+          <div id="pvStats"></div>
+          <div class="pv-moves" id="pvMoves"></div>
+          <div class="pv-bio" id="pvBio"></div>
+        </div>
+        <div class="sel-config">
+          <div><div class="cfg-label">模式 MODE</div>
+            <div class="seg">
+              <button class="seg-btn" id="modeSingle">单人</button>
+              <button class="seg-btn" id="modeVersus">双人</button>
+              <button class="seg-btn" id="modeTeam">3v3</button>
+              <button class="seg-btn" id="modeGauntlet">闯关</button>
+              <button class="seg-btn" id="modeTournament">锦标赛</button>
+            </div>
+          </div>
+          <div id="tourRow" class="hidden"><div class="cfg-label">赛程规模 BRACKET</div>
+            <div class="seg"><button class="seg-btn" id="sz8">8 人</button><button class="seg-btn" id="sz16">16 人</button></div>
+          </div>
+          <div id="diffRow"><div class="cfg-label">AI 难度 DIFFICULTY</div>
+            <div class="seg diff">
+              <button class="seg-btn" id="diff0">新手</button><button class="seg-btn" id="diff1">格斗家</button>
+              <button class="seg-btn" id="diff2">大师</button><button class="seg-btn" id="diff3">宗师</button>
+              <button class="seg-btn" id="diff4">龙皇</button>
+            </div>
+          </div>
+          <button class="switch" id="turboSel">极速 TURBO <i>OFF</i></button>
+          <button class="switch" id="qualSel">画质 QUALITY <i>自动</i></button>
+          <div><div class="cfg-label">对战地图 STAGE</div><div class="stage-grid" id="stageGrid"></div><div id="stageName"></div></div>
+          <button class="switch" id="padSel">P2 小键盘方向 <i>OFF</i></button>
+          <button class="btn primary" id="btnFight">开战 ▶</button>
+        </div>
+      </div>
+      <div class="team-strip hidden" id="teamStrip">
+        <div class="ts t1"><b>P1 队伍：</b><span id="teamList1"></span></div>
+        <div class="ts t2"><b>P2 队伍：</b><span id="teamList2"></span></div>
+      </div>
+      <div id="selHint"></div>
+    </section>
+
+    <!-- ============ VS ============ -->
+    <section class="screen" id="scrVS">
+      <div class="vs-wrap">
+        <div class="vs-half left"><canvas id="vsCanvas0" width="720" height="920"></canvas><div class="vs-name" id="vsName0"></div><div class="vs-style" id="vsStyle0"></div></div>
+        <div class="vs-half right"><canvas id="vsCanvas1" width="720" height="920"></canvas><div class="vs-name" id="vsName1"></div><div class="vs-style" id="vsStyle1"></div></div>
+      </div>
+      <div class="vs-mark">VS</div>
+      <div id="vsInfo"></div>
+      <div class="vs-skip">点击任意处跳过 · CLICK TO SKIP</div>
+    </section>
+
+    <!-- ============ 锦标赛赛程 ============ -->
+    <section class="screen" id="scrBracket">
+      <div class="br-head">
+        <button class="tbtn" id="btnBrBack">◀ 退赛</button>
+        <div class="br-title" id="brTitle">锦标赛赛程 <span>TOURNAMENT BRACKET</span></div>
+        <div class="br-sub" id="brSub"></div>
+      </div>
+      <div class="br-wrap" id="brWrap"></div>
+      <div class="br-log" id="brLog"></div>
+      <div class="br-foot">
+        <div class="br-legend">
+          <span><i style="background:var(--cyan)"></i>你的席位</span>
+          <span><i style="background:var(--gold)"></i>晋级</span>
+          <span><i style="background:#5a4a80"></i>已淘汰</span>
+          <span>— 待定</span><span id="brStage"></span>
+        </div>
+        <div class="br-btns">
+          <button class="btn" id="btnBrWatch">👁 观战下一场 <small>V</small></button>
+          <button class="btn" id="btnBrSkip">⏩ 跳过模拟 <small>S</small></button>
+          <button class="btn" id="btnBrMenu">主菜单</button>
+          <button class="btn primary" id="btnBrNext">进入比赛 ▶ <small>ENTER</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 结算 ============ -->
+    <section class="screen" id="scrVictory">
+      <div class="v-title win" id="vTitle">胜利 VICTORY</div>
+      <div id="vSub"></div>
+      <div class="v-name" id="vName"></div>
+      <canvas id="vCanvas" width="560" height="700"></canvas>
+      <div class="v-stats">
+        <div class="stat-card"><b id="vCombo">0</b><span>本场最高连击</span></div>
+        <div class="stat-card"><b id="vPts">+0</b><span>段位积分</span></div>
+        <div class="stat-card"><b id="vWins">0</b><span>总胜场</span></div>
+      </div>
+      <div class="v-buttons">
+        <button class="btn primary" id="btnRematch">再战一场 <small>ENTER</small></button>
+        <button class="btn" id="btnChange">更换斗士</button>
+        <button class="btn" id="btnMenu">主菜单</button>
+      </div>
+    </section>
+
+    <!-- ============ 暂停 ============ -->
+    <section class="screen overlay" id="scrPause">
+      <div class="panel">
+        <h2>暂 停<span>PAUSED</span></h2>
+        <div class="pmenu">
+          <button class="prow" id="btnResume"><span><span class="pi">▶</span>继续战斗</span><em>SPACE</em></button>
+          <button class="prow" id="btnPauseGuide"><span><span class="pi">📖</span>招式表</span><em>H</em></button>
+          <button class="prow" id="btnRestart"><span><span class="pi">↻</span>重新开始</span><em>R</em></button>
+          <button class="prow" id="btnPauseQual"><span><span class="pi">🖼</span>画质</span><em class="st" id="qualPauseLabel">自动</em></button>
+          <button class="prow" id="btnPauseTurbo"><span><span class="pi">⚡</span>极速模式</span><em class="st" id="turboPauseLabel">OFF</em></button>
+          <button class="prow" id="btnPauseSound"><span><span class="pi">🔊</span>音效 / 音乐</span><em class="st" id="soundPauseLabel">ON</em></button>
+          <button class="prow" id="btnPausePad"><span><span class="pi">⌨</span>P2 小键盘方向</span><em class="st" id="padPauseLabel">OFF</em></button>
+          <button class="prow quit" id="btnQuit"><span><span class="pi">✕</span>退出对战</span><em>MENU</em></button>
+        </div>
+        <div class="pnote">空格 / Esc 暂停 · Q 防御 · E 奔跑 · M 静音 · F11 全屏</div>
+      </div>
+    </section>
+
+    <!-- ============ 招式表 ============ -->
+    <section class="screen overlay" id="scrGuide">
+      <div class="guide-panel">
+        <div class="guide-head"><h2>招式表<span>COMMAND LIST · VER 6.1</span></h2><button class="xclose" id="btnGuideClose">✕</button></div>
+        <div class="gbody">
+          <div class="g-tab" id="gTab">
+            <button data-pane="gpBase" class="on">基础 · 键位</button>
+            <button data-pane="gpAdv">进阶 · 新指令</button>
+            <button data-pane="gpDef">防御 · 斗气</button>
+            <button data-pane="gpTour">锦标赛</button>
+            <button data-pane="gpChars">全角色招式</button>
+          </div>
+          <div class="g-pane on" id="gpBase">
+            <div class="g-grid">
+              <div class="g-sec"><h3>P1 键位</h3>
+                <div class="g-line"><span class="kbd">A</span><span class="kbd">D</span><b>移动</b>（单人时 ←/→ 亦可）</div>
+                <div class="g-line"><span class="kbd">W</span>/<span class="kbd">S</span><b>跳跃 / 下蹲</b></div>
+                <div class="g-line"><span class="kbd">J</span><span class="kbd">K</span><span class="kbd">L</span><b>轻拳 / 中踢 / 重击</b></div>
+                <div class="g-line"><span class="kbd">U</span><span class="kbd">I</span><span class="kbd">O</span><span class="kbd">P</span><b>武技 / EX / 斗气爆发 / 奥义</b></div>
+                <div class="g-line"><span class="kbd">Q</span><b>防御键</b>：按住＝防御，命中前轻点＝精准防御</div>
+                <div class="g-line"><span class="kbd">E</span>/<span class="kbd">左Shift</span><b>奔跑</b>：按住向前疾跑</div>
+                <div class="g-line"><span class="kbd">空格</span><b>暂停 / 继续</b>（Esc 同样可用）</div>
+                <div class="g-line"><span class="kbd">H</span><span class="kbd">M</span><span class="kbd">F11</span><b>招式表 / 静音 / 全屏</b></div>
+              </div>
+              <div class="g-sec"><h3>P2 键位（双人模式）</h3>
+                <div class="g-line"><span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span><b>移动 / 跳 / 蹲</b></div>
+                <div class="g-line"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><b>轻拳 / 中踢 / 重击</b></div>
+                <div class="g-line"><span class="kbd">4</span><span class="kbd">5</span><span class="kbd">6</span><span class="kbd">7</span><b>武技 / EX / 爆发 / 奥义</b></div>
+                <div class="g-line"><span class="kbd">0</span>/<span class="kbd">右Shift</span><b>防御 / 奔跑</b></div>
+                <p><b>小键盘布局</b>：开启「P2 小键盘方向」后 <span class="c">8/4/5/6</span> 方向 · <span class="c">1/2/3</span> 轻中重 · <span class="c">7/9/+/Enter</span> 武技/EX/爆发/奥义 · <span class="c">0</span> 防御 · <span class="c">.</span> 奔跑。键盘同时按键过多会出现幽灵键——切到小键盘布局即可解决。</p>
+              </div>
+              <div class="g-sec"><h3>移动 · 近身</h3>
+                <p><span class="c">D·D</span> 前冲；继续按住转为奔跑（约 2 倍速）。<span class="c">A·A</span> 后撤步（12 帧无敌）。空中 <span class="c">D·D</span> 空中冲刺：全员可用，敏捷角色可两次。冲刺中 <span class="c">L</span> 冲刺重击（保留动量）；冲刺中 <span class="c">S+K</span> 滑铲（下段）。冲刺 / 奔跑中出招保留动量，是缩短距离的核心手段。</p>
+              </div>
+              <div class="g-sec hot"><h3>VER 6.1 改动一览</h3>
+                <p>① 纯键鼠：移除全部触屏虚拟按键，专注键盘 + 鼠标手感。<br>② <b>空格＝暂停</b>；防御键 Q，奔跑键 E / 左Shift。<br>③ 指令大幅扩充：前+L 突进重击、后+L 对空升击、S+U 下段武技、S+I EX下段、S+O 震地爆发、空中U 空中武技、空中O 俯冲坠击，全员可用且各有专属形态。<br>④ 许文磊本体强化：龙鳞减伤、斗气回复更快、龙爪三连、龙尾地裂、龙影突袭，仍弱于完全体。<br>⑤ <b>锦标赛完整流程</b>：8 / 16 人单败淘汰，空位由 AI 补齐；未轮到你时可选择 <span class="g">观战</span> 或 <span class="m">跳过</span>，含赛程表与冠军演出。<br>⑥ 八张对战地图 + 分层 BGM / 打击音效。</p>
+              </div>
+            </div>
+          </div>
+          <div class="g-pane" id="gpAdv">
+            <div class="g-grid">
+              <div class="g-sec wide"><h3>VER 6 新增指令（全员通用 · 各角色形态不同）</h3>
+                <div class="cmd"><span class="kk"><span class="kbd">前</span>+<span class="kbd">L</span></span><b>突进重击</b> — 上段命令技，跨步逼近，命中大硬直；重装角色带霸体。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">后</span>+<span class="kbd">L</span></span><b>对空升击</b> — 起手 8 帧无敌，专治跳入，命中倒地。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">S</span>+<span class="kbd">U</span></span><b>下段武技</b> — 贴地飞行的下段弹/扫地技，必须蹲防。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">S</span>+<span class="kbd">I</span></span><b>EX 下段</b> — 消耗 200 斗气的多段下段技，破防压力大。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">S</span>+<span class="kbd">O</span></span><b>震地爆发</b> — 消耗 150 斗气，范围震地，命中倒地，近身反打神器。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">空中</span>+<span class="kbd">U</span></span><b>空中武技</b> — 斜下角度弹，压制地面走位。</div>
+                <div class="cmd"><span class="kk"><span class="kbd">空中</span>+<span class="kbd">O</span></span><b>俯冲坠击</b> — 消耗 100 斗气，斜向俯冲，命中后弹起可继续追击。</div>
+                <p>取消链依旧：<span class="c">J → K → L → O → U / I / P</span>；新指令均可由轻/中/重命中后取消接入。</p>
+              </div>
+              <div class="g-sec"><h3>许文磊（本体）强化</h3>
+                <p>龙鳞护体：受到伤害 -8%，斗气回复 +30%，奥义蓄积 +15%。龙爪三连（前+L）三段撕裂末段击飞；龙尾·地裂（S+U）下段倒地；龙影突袭（O）瞬身贴脸 + 全程霸体 132 伤害；苍龙升天（后+L）16 帧无敌对空；龙威震天（S+O）大范围龙气爆发。数值：体力 1320，龙息 74，EX 三连 40×3，奥义 6×44。仍弱于完全体。</p>
+              </div>
+              <div class="g-sec hot"><h3>完全体·许文磊</h3>
+                <p>体力 1420，真龙大剑气 88，真龙剑飞掷 110（壁咚），天坠龙皇爆 150，真奥义 6×46。U 大剑气 · I 剑飞掷 · O 天坠 · P 龙皇天临。新指令同样可用且伤害更高。<b>解锁</b>：通关「连战闯关」全部 11 关，两位许文磊同时解锁。</p>
+              </div>
+            </div>
+          </div>
+          <div class="g-pane" id="gpDef">
+            <div class="g-grid">
+              <div class="g-sec"><h3>防御判定</h3>
+                <p><b>怎么防</b>：按住远离对手的方向，或按住 Q / 0。后+下＝蹲防。<br><b>段位</b>：下段（扫腿、冰棱、滑铲、S+U）必须蹲防；跳跃攻击与前+L 必须站防；中段两者皆可。空中也能防中段与上段。</p>
+                <p><span class="g">精准防御 JUST GUARD</span>：命中前 12 帧内轻点后方向或防御键 → 零削减、硬直更短、+8 奥义 +25 斗气，并弹开对手。<br><b>破防</b>：只有斗气见底时，斗气爆发才会破防。<br><span class="r">唯一不可防</span>：近身投技（前+J）。被抓 9 帧内按轻拳可解投。</p>
+              </div>
+              <div class="g-sec"><h3>斗气 · 奥义</h3>
+                <p>斗气槽（6 格 = 600）随时间与攻防回复，防御与 EX 消耗。耗尽进入 <span class="r">BURNOUT 力竭</span>：防御也掉血、会被破防，回满恢复。消耗：EX 200 · 斗气爆发 100 · 震地爆发 150 · 俯冲坠击 100。</p>
+                <p>奥义槽满 100 按 P / 7，释放后清空并冷却 9 秒。<b>全部奥义均可防御</b>，防住后对手大硬直。连击伤害递减：每多一段 -8%，最低 30%。HUD 会显示当前修正值。</p>
+              </div>
+            </div>
+          </div>
+          <div class="g-pane" id="gpTour">
+            <div class="g-grid">
+              <div class="g-sec wide hot"><h3>锦标赛 TOURNAMENT</h3>
+                <p><b>规模</b>：8 人或 16 人单败淘汰。你选定的斗士占据一个席位，其余席位由 AI 斗士补齐（各有绰号与评级）。</p>
+                <p><b>流程</b>：赛程表 → 你的比赛（三局两胜）→ 其余场次可 <span class="g">观战</span> 或 <span class="m">跳过模拟</span> → 下一轮 → 决赛 → 冠军加冕。</p>
+                <p><b>观战 / 跳过</b>：未轮到你时，赛程表下方提供「👁 观战下一场（V）」与「⏩ 跳过模拟（S）」。观战为真实 AI 对战，随时按 <span class="c">Enter</span> 跳过本场直接出结果；空格可暂停观战。你被淘汰后仍可继续观战或一键跳过至冠军。</p>
+                <p><b>地图</b>：每一轮自动更换对战地图，决赛固定为龙皇神殿。<br><b>积分</b>：每晋级一轮额外 +40，夺冠额外 +200（龙皇难度再 ×1.5）。<br><b>相关成就</b>：八强登顶 / 十六人王者 / 全程无失局 / 龙皇级冠军 / 三连冠。</p>
+              </div>
+              <div class="g-sec"><h3>赛程表阅读</h3>
+                <p>青色左边条＝你的席位；金色＝已晋级；灰色＝已淘汰；「—」＝待定。按 <span class="c">Enter</span> 进入你的下一场比赛（或观战），<span class="c">V</span> 观战、<span class="c">S</span> 跳过、<span class="c">Esc</span> 退赛回主菜单。</p>
+              </div>
+              <div class="g-sec"><h3>地图 STAGE</h3>
+                <p>霓虹雨夜 · 龙皇神殿 · 极北雪原 · 熔岩炼狱 · 星穹祭坛 · 竹林月夜 · 废墟工厂 · 天台夕阳。可在选人界面自由指定，或选「随机」。</p>
+              </div>
+            </div>
+          </div>
+          <div class="g-pane" id="gpChars"><div class="char-mv" id="charMv"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 世界观 / 成就 ============ -->
+    <section class="screen overlay" id="scrStory">
+      <div class="guide-panel">
+        <div class="guide-head"><h2>世界观 <span>DRAGON GENESIS · 龙皇创世录</span></h2><button class="xclose" id="btnStoryClose">✕</button></div>
+        <div class="gbody"><div class="story-text" id="storyBody"></div></div>
+      </div>
+    </section>
+
+    <div id="toasts"></div>
+  </div></div>
+
+  <footer id="keybar">
+    <span class="kg"><span class="pl">P1</span> A/D 移动 W 跳 S 蹲 J/K/L 轻·中·重 U 武技 I EX O 爆发 P 奥义 前+L 突进 后+L 对空 S+U/I/O 下段·EX·震地 空中U/O 空弹·坠击 Q 防御 E 奔跑 Space 暂停 F11 全屏</span>
+    <span class="kg" id="p2keys">│ <span class="pl">P2</span> ←→↑↓ 移动 1/2/3 轻·中·重 4/5/6/7 武技·EX·爆发·奥义 0 防御 RShift 奔跑</span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
