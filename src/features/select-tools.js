@@ -3,9 +3,7 @@
    - Rarity / role filter, rendering live result cards
    - Inline moveset/details inside the fighter preview (no forced guide jump)
    All data comes through the public window.SFFX bridge; engine stays decoupled. */
-(function () {
-  const SF7 = window.SF7;
-  if (!SF7) return;
+import { SF7 } from '../core/plugin-bus.js';
   const TIER_NAMES = { brave: '勇者', epic: '史诗', legend: '传说', mythic: '无双', treasure: '珍品', all: '全部' };
   const ROLES = ['all', '强攻', '疾攻', '重装', '术法', '远程', '均衡'];
   const RANGED = new Set(['gun', 'railgun', 'bow', 'bomb', 'cards', 'talisman', 'stinger', 'threads', 'brush']);
@@ -191,4 +189,3 @@
       SF7.selectTools = { filters, choose, addRecent, renderFilter, updateMoves };
     }
   });
-})();

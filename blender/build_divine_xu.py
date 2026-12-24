@@ -512,7 +512,41 @@ KICK = [
  (5,{'thigh_R':(-1.05,0,0),'shin_R':(.35,0,0),'spine':(-.05,0,0),'wings':(.22,0,0),'upper_arm_R':(.25,0,0),'upper_arm_L':(-.25,0,0)}),
  (10,{'thigh_R':(-1.42,0,-.15),'shin_R':(.12,0,0),'foot_R':(.25,0,0),'spine':(.12,0,0),'chest':(.08,0,0),'wings':(.28,0,0),'upper_arm_R':(.4,0,0),'upper_arm_L':(-.4,0,0)}),
  (16,{'thigh_R':(-.7,0,0),'shin_R':(.25,0,0),'spine':(.04,0,0),'wings':(.1,0,0)}),
- (22,{'wings':(.05,0,0)}),
+  (22,{'wings':(.05,0,0)}),
+]
+INTRO = [
+ (1, {'chest':(.01,0,0),'wings':(.04,0,0),'halo':(0,0,0)}),
+ (12,{'upper_arm_R':(-.58,0,.65),'upper_arm_L':(-.58,0,-.65),'forearm_R':(-.22,0,0),'forearm_L':(-.22,0,0),'chest':(-.1,0,0),'spine':(-.03,0,.05),'wings':(.5,0,0),'halo':(0,0,.5),'cape_1':(.15,0,0),'cape_2':(.22,0,0)}),
+ (26,{'upper_arm_R':(-.86,0,.8),'upper_arm_L':(-.9,0,-.76),'forearm_R':(-.4,0,0),'forearm_L':(-.36,0,0),'hand_R':(.18,0,0),'chest':(-.07,.05,0),'spine':(.02,-.05,.07),'wings':(.62,0,0),'halo':(0,0,1.7),'cape_1':(.27,0,0),'cape_2':(.36,0,0),'head':(-.06,.04,0)}),
+ (38,{'upper_arm_R':(-.45,0,.55),'upper_arm_L':(-.43,0,-.55),'forearm_R':(-.2,0,0),'forearm_L':(-.2,0,0),'chest':(.02,0,0),'spine':(.01,.03,0),'wings':(.38,0,0),'halo':(0,0,2.2),'cape_1':(.12,0,0),'cape_2':(.18,0,0)}),
+ (48,{'chest':(.01,0,0),'wings':(.04,0,0),'halo':(0,0,0),'cape_1':(.02,0,0),'cape_2':(.03,0,0)}),
+]
+WIN = [
+ (1, {'chest':(.01,0,0),'wings':(.04,0,0)}),
+ (10,{'upper_arm_R':(-2.22,0,.22),'upper_arm_L':(-2.1,0,-.3),'forearm_R':(-.2,0,0),'forearm_L':(-.35,0,0),'chest':(-.08,0,0),'wings':(.55,0,0),'halo':(0,0,.8),'cape_1':(.16,0,0),'cape_2':(.24,0,0),'hand_R':(.1,0,0)}),
+ (20,{'upper_arm_R':(-2.0,0,.32),'upper_arm_L':(-1.88,0,-.36),'forearm_R':(-.3,0,0),'forearm_L':(-.42,0,0),'chest':(-.02,.05,0),'wings':(.42,0,0),'halo':(0,0,1.4),'cape_1':(.1,0,0),'cape_2':(.16,0,0),'spine':(.03,.05,0)}),
+ (30,{'upper_arm_R':(-2.28,0,.2),'upper_arm_L':(-2.18,0,-.3),'forearm_R':(-.18,0,0),'forearm_L':(-.32,0,0),'chest':(-.1,0,0),'wings':(.6,0,0),'halo':(0,0,2.1),'cape_1':(.17,0,0),'cape_2':(.25,0,0)}),
+ (42,{'upper_arm_R':(-1.8,0,.4),'upper_arm_L':(-1.7,0,-.45),'forearm_R':(-.36,0,0),'forearm_L':(-.5,0,0),'chest':(.02,-.04,0),'wings':(.34,0,0),'halo':(0,0,2.8),'cape_1':(.09,0,0),'cape_2':(.14,0,0)}),
+ (54,{'chest':(.01,0,0),'wings':(.04,0,0),'halo':(0,0,3.2)}),
+]
+BLOCK = [
+ (1, {'chest':(.05,0,0),'upper_arm_R':(-.82,0,.02),'upper_arm_L':(-.82,0,-.02),'forearm_R':(-1.0,0,0),'forearm_L':(-1.0,0,0),'wings':(.46,0,0),'cape_1':(.05,0,0),'cape_2':(.09,0,0),'thigh_R':(-.15,0,0),'thigh_L':(-.15,0,0),'shin_R':(.2,0,0),'shin_L':(.2,0,0)}),
+ (12,{'chest':(.065,.02,0),'upper_arm_R':(-.85,0,.03),'upper_arm_L':(-.85,0,-.03),'forearm_R':(-1.04,0,0),'forearm_L':(-1.04,0,0),'wings':(.5,0,0),'halo':(0,0,.1),'cape_1':(.06,0,0),'cape_2':(.11,0,0),'thigh_R':(-.16,0,0),'thigh_L':(-.16,0,0),'shin_R':(.21,0,0),'shin_L':(.21,0,0)}),
+ (24,{'chest':(.05,0,0),'upper_arm_R':(-.82,0,.02),'upper_arm_L':(-.82,0,-.02),'forearm_R':(-1.0,0,0),'forearm_L':(-1.0,0,0),'wings':(.46,0,0),'cape_1':(.05,0,0),'cape_2':(.09,0,0),'thigh_R':(-.15,0,0),'thigh_L':(-.15,0,0),'shin_R':(.2,0,0),'shin_L':(.2,0,0)}),
+]
+JUMP = [
+ (1, {'wings':(.1,0,0)}),
+ (5, {'thigh_R':(-.62,0,0),'shin_R':(.82,0,0),'thigh_L':(-.36,0,0),'shin_L':(.56,0,0),'upper_arm_R':(-.35,0,.28),'upper_arm_L':(-.42,0,-.25),'chest':(.05,0,0),'wings':(.78,0,0),'cape_1':(.12,0,0),'cape_2':(.2,0,0)}),
+ (12,{'thigh_R':(-.76,0,0),'shin_R':(1.02,0,0),'thigh_L':(-.45,0,0),'shin_L':(.72,0,0),'upper_arm_R':(-.46,0,.36),'upper_arm_L':(-.5,0,-.32),'chest':(-.03,0,0),'wings':(.95,0,0),'cape_1':(.2,0,0),'cape_2':(.3,0,0)}),
+ (20,{'thigh_R':(-.22,0,0),'thigh_L':(-.18,0,0),'shin_R':(.24,0,0),'shin_L':(.22,0,0),'upper_arm_R':(-.15,0,.12),'upper_arm_L':(-.16,0,-.1),'chest':(.045,0,0),'wings':(.48,0,0)}),
+ (28,{'wings':(.06,0,0)}),
+]
+DASH = [
+ (1, {'wings':(.06,0,0)}),
+ (4, {'spine':(.28,0,0),'chest':(.1,0,0),'head':(-.08,0,0),'thigh_R':(-.36,0,0),'shin_R':(.3,0,0),'thigh_L':(.42,0,0),'shin_L':(.5,0,0),'upper_arm_R':(.45,0,.2),'upper_arm_L':(.36,0,-.2),'wings':(.68,0,0),'cape_1':(.2,0,0),'cape_2':(.3,0,0)}),
+ (8, {'spine':(.36,0,0),'chest':(.12,0,0),'head':(-.1,0,0),'thigh_R':(-.48,0,0),'shin_R':(.34,0,0),'thigh_L':(.5,0,0),'shin_L':(.58,0,0),'upper_arm_R':(.55,0,.2),'upper_arm_L':(.45,0,-.2),'wings':(.8,0,0),'cape_1':(.27,0,0),'cape_2':(.4,0,0)}),
+ (14,{'spine':(.16,0,0),'chest':(.04,0,0),'thigh_R':(-.18,0,0),'thigh_L':(.2,0,0),'upper_arm_R':(.14,0,.15),'upper_arm_L':(.14,0,-.15),'wings':(.28,0,0),'cape_1':(.08,0,0),'cape_2':(.12,0,0)}),
+ (18,{'wings':(.06,0,0)}),
 ]
 actions = {}
 actions['Idle'] = make_action('Idle', IDLE)
@@ -523,6 +557,11 @@ actions['Overhead'] = make_action('Overhead', OVER)
 actions['Super'] = make_action('Super', SUPER)
 actions['Hit'] = make_action('Hit', HIT)
 actions['Kick'] = make_action('Kick', KICK)
+actions['Intro'] = make_action('Intro', INTRO)
+actions['Win'] = make_action('Win', WIN)
+actions['Block'] = make_action('Block', BLOCK)
+actions['Jump'] = make_action('Jump', JUMP)
+actions['Dash'] = make_action('Dash', DASH)
 
 # Set interpolation on all sampled keyframes (linear-ish, glTF samples it)
 for act in actions.values():

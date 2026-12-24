@@ -573,11 +573,21 @@ function glAnimateRig(rig,f,now){
  aR.shoulder.rotation.z+=breath*.012;aL.shoulder.rotation.z-=breath*.012;
  let wingOpen=.27;
  let glow=0.5;
+ torso.position.x=0;
+ // V20：待机/入场增加重心与上身微摆、持枪手的呼吸延迟，避免“站桩感”
+ if(st==='idle'||st==='intro'||st==='win'){
+  torso.rotation.y+=Math.sin(sec*.56+rig.phase)*.038;torso.position.x=Math.sin(sec*.62+rig.phase)*.014;
+  aR.shoulder.rotation.x+=Math.sin(sec*.82+rig.phase)*.03;aL.shoulder.rotation.x-=Math.sin(sec*.72+rig.phase*.8)*.034;
+  lR.hip.rotation.z+=Math.sin(sec*.62+rig.phase)*.012;lL.hip.rotation.z-=Math.sin(sec*.62+rig.phase)*.012;
+ }
  const air=(f.y<-.8)||st==='jump'||st==='rise'||st==='fall';
  /* —— 状态基础姿势 —— */
  if(st==='intro'){
-  wingOpen=.95;torso.rotation.x=-.04;head.rotation.x=-.07;
-  aR.shoulder.rotation.z+=.2;aR.shoulder.rotation.x-=.08;aL.shoulder.rotation.z-=.18;aL.shoulder.rotation.x-=.1;
+  const sw=Math.sin(sec*1.35+rig.phase),sw2=Math.sin(sec*1.05+rig.phase*.6);
+  v.position.y+=Math.sin(sec*1.5+rig.phase)*.012;
+  wingOpen=.95+.07*sw2;torso.rotation.x=-.04;torso.rotation.y+=.1*sw;head.rotation.x=-.07;head.rotation.y-=.08*sw;
+  aR.shoulder.rotation.z+=.2+.05*sw;aR.shoulder.rotation.x-=.1+.07*sw2;aL.shoulder.rotation.z-=.18-.05*sw;aL.shoulder.rotation.x-=.13-.06*sw2;
+  rig.weapon.rotation.z=.09*sw2;lR.hip.rotation.x+=.035*sw;lL.hip.rotation.x-=.035*sw;
  } else if(st==='win'){
   const xx=Math.abs(Math.sin(t*.085));
   v.position.y+=xx*.065;wingOpen=1.18;torso.rotation.x=-.06;head.rotation.x=-.1;
@@ -788,7 +798,12 @@ function glGltfClipName(f){
   return 'Slash';
  }
  if(st==='down'||st==='ko'||st==='thrown')return 'Hit';
+ if(st==='intro')return 'Intro';
+ if(st==='win')return 'Win';
  if(f.stun>0)return 'Hit';
+ if(st==='guard'||st==='block'||(f.guarding&&!mv))return 'Block';
+ if(st==='jump'||st==='rise'||st==='fall'||(f.y||0)<-.8)return 'Jump';
+ if(st==='dash'||st==='backdash')return 'Dash';
  if(st==='run')return 'Run';if(st==='walk')return 'Walk';
  return 'Idle';
 }
@@ -796,7 +811,7 @@ function glAnimateGltfRig(rig,f,now,dt){
  const name=glGltfClipName(f),at=rig.actions[name]||rig.actions.Idle;
  if(rig.currentName!==name&&at){
   if(rig.current)rig.current.fadeOut(.08);
-  const loop=name==='Idle'||name==='Walk'||name==='Run';
+  const loop=name==='Idle'||name==='Walk'||name==='Run'||name==='Block'||name==='Intro'||name==='Win';
   at.reset();at.enabled=true;at.setEffectiveWeight(1);at.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);at.clampWhenFinished=true;
   at.timeScale=name==='Idle'?1:name==='Walk'?1.15:name==='Run'?1.15:1;
   const mv=f.move;

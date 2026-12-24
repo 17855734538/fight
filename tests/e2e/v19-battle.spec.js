@@ -81,7 +81,7 @@ test('V19 Blender glTF SkinnedMesh rebuild for 神化·许文磊', async ({ page
   await expect(page.locator('#pvName')).toContainText('神化');
   await page.waitForFunction(() => window.gl3dState().gltf === 'ready', null, { timeout: 20_000 });
   const st = await page.evaluate(() => window.gl3dState());
-  expect(st.gltfClips).toEqual(expect.arrayContaining(['Idle', 'Walk', 'Run', 'Slash', 'Overhead', 'Super']));
+  expect(st.gltfClips).toEqual(expect.arrayContaining(['Idle', 'Walk', 'Run', 'Slash', 'Overhead', 'Super', 'Intro', 'Win', 'Block', 'Jump', 'Dash']));
   await page.click('#btnSelNext');
   await page.click('#btnFight');
   await page.waitForFunction(() => window.SFFX.G.screen === 'fight' && window.SFFX.G.phase === 'fight', null, { timeout: 25_000 });
@@ -100,4 +100,31 @@ test('V19 Blender glTF SkinnedMesh rebuild for 神化·许文磊', async ({ page
   await page.waitForFunction(() => window.SFFX.G.f[1].hp < 99999, null, { timeout: 8_000 });
   expect(await page.evaluate(() => window.SFFX.G.f[0].divine)).toBeGreaterThan(0);
   expect(errors, errors.join('\n')).toEqual([]);
+});
+
+test('V20 姝：强化后的蔷薇印记引爆、回复与处刑', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.waitForFunction(() => window.SFFX && window.SF7 && window.SF7.api);
+  expect(await page.evaluate(() => ({ hp: window.SFFX.CHARS[45].hp, dmg: window.SFFX.CHARS[45].u.dmg, sup: window.SFFX.CHARS[45].sup.dmg }))).toEqual({ hp: 1220, dmg: 68, sup: 34 });
+  await page.click('#btnTraining');
+  await page.waitForFunction(() => window.SFFX.G.screen === 'select');
+  await page.evaluate(() => window.SF7.selectTools.choose(45));
+  await page.click('#btnSelNext');
+  await page.click('#btnFight');
+  await page.waitForFunction(() => window.SFFX.G.screen === 'fight' && window.SFFX.G.phase === 'fight', null, { timeout: 25_000 });
+  await page.evaluate(() => {
+    const G = window.SFFX.G, f = G.f[0], d = G.f[1];
+    G.announce.length = 0; G.training.infDrive = true; G.training.autoHeal = true;
+    f.x = 500; f.facing = 1; f.drive = 600; f.meter = 50; f.hp = 600; d.ai = null;
+    d.x = 590; d.y = 0; d.facing = -1; d.maxHp = 99999; d.hp = 99999; d.ghostHp = 99999; d.shuN = 2; d.shuT = 300;
+  });
+  await page.keyboard.press('u');
+  await page.waitForFunction(() => window.SFFX.G.f[1].hp < 99999, null, { timeout: 8_000 });
+  const r = await page.evaluate(() => {
+    const f = window.SFFX.G.f[0], d = window.SFFX.G.f[1];
+    return { rootT: d.rootT, mark: d.shuN, hp: f.hp, maxHp: f.maxHp, meter: f.meter };
+  });
+  expect(r.rootT).toBeGreaterThan(0);
+  expect(r.mark).toBe(0);
+  expect(r.hp).toBeGreaterThan(600);
 });

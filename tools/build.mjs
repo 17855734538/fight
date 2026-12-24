@@ -1,4 +1,4 @@
-import { transform } from 'esbuild';
+import { build, transform } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -24,7 +24,12 @@ for (const rel of [...new Set(sources)]) {
     ext = path.extname(rel);
   } else if (ext === '.js') {
     // Classic scripts share top-level globals across files: never wrap them or rename identifiers.
-    out = Buffer.from((await transform(raw.toString('utf8'), { loader: 'js', minifyWhitespace: true, minifySyntax: true, minifyIdentifiers: false, target: 'es2020', legalComments: 'none' })).code);
+    // ES modules (src/main.js graph) are bundled separately to preserve real imports.
+    if (rel.startsWith('src/') && /\bimport\s|\bexport\s/.test(raw.toString('utf8'))) {
+      out = Buffer.from((await build({ entryPoints: [abs], bundle: true, format: 'esm', minify: true, write: false, target: 'es2020', legalComments: 'none' })).outputFiles[0].contents);
+    } else {
+      out = Buffer.from((await transform(raw.toString('utf8'), { loader: 'js', minifyWhitespace: true, minifySyntax: true, minifyIdentifiers: false, target: 'es2020', legalComments: 'none' })).code);
+    }
   } else if (ext === '.css') {
     out = Buffer.from((await transform(raw.toString('utf8'), { loader: 'css', minify: true, legalComments: 'none' })).code);
   }

@@ -147,25 +147,25 @@
 /* ================= 新角色：姝（珍品） ================= */
 const SHU_CHAR={
  name:'姝',en:'SHU · MIDNIGHT ROSE',style:'珍品·夜蔷薇·黑丝踢技',kanji:'姝',
- hp:1120,walk:4.15,jump:-16.9,grav:.84,weight:.84,dash:12.8,scale:1.03,agile:true,female:true,tier:'treasure',galLook:'shu',
- stats:[4.6,4.5,4.2,4.0],
+ hp:1220,walk:4.3,jump:-17.4,grav:.83,weight:.82,dash:13.4,scale:1.03,agile:true,female:true,tier:'treasure',galLook:'shu',
+ stats:[4.9,4.9,4.5,4.2],
  weapon:'shu',aura:'rose',heavyPose:'roundhouse',
  pal:{hair:'#eadbc7',suit:'#161117',leg:'#171117',vest:'#981232',vest2:'#25121d',trim:'#ffd166',glove:'#a71335',boot:'#120b11',head:'#1d1117',eye:'#ff557f',aura:'#ff2d6a',fx:'#ff3b6b',fx2:'#ffd6a0',scarf:'#c8102e',metal:'#ffd166',arm:'#f2ceb7',stock:'#0e0c12',lip:'#a5102e',outfit:'midnight'},
- u:{shape:'ribbon',name:'丝影·裂帛',spd:10.6,dmg:60,r:18,wavy:true,pierce:true},
- ex:{hits:3,dmg:34,pattern:'fan',shape:'rose',homing:true,name:'EX·蔷薇荆棘'},
- o:{kind:'rush',name:'夜蔷薇·绞杀踢',dmg:126,armor:true,push:12},
- sup:{arch:'bloom',name:'珍品奥义·蔷薇夜宴',hits:8,dmg:30,gap:5,cinemaDur:104},
- passive:{name:'黑丝御姐',desc:'夜蔷薇契约：每次技能命中在对手身上刻下 1 枚蔷薇印记（必杀 2 枚），满 3 枚绽放「夜蔷薇之拥」：追加 33% 伤害、缠绕禁足并回复 4.5% 最大体力。姝的移速与斗气回复更高，受伤 -6%。',dmgMul:1.06,defMul:.94,dregen:.38,meterMul:1.14,rose:true},
+ u:{shape:'ribbon',name:'丝影·裂帛',spd:10.8,dmg:68,r:20,wavy:true,pierce:true},
+ ex:{hits:3,dmg:38,pattern:'fan',shape:'rose',homing:true,name:'EX·蔷薇荆棘'},
+ o:{kind:'rush',name:'夜蔷薇·绞杀踢',dmg:142,armor:true,push:12},
+ sup:{arch:'bloom',name:'珍品奥义·蔷薇夜宴',hits:8,dmg:34,gap:5,cinemaDur:104},
+ passive:{name:'黑丝御姐',desc:'夜蔷薇契约：每次命中刻下 1 枚蔷薇印记（必杀 2 枚），每枚使姝对目标伤害 +4.5%；满 3 枚绽放「夜蔷薇之拥」：追加 42% 伤害、缠绕禁足 56 帧、回复 7% 体力并回复 8 点斗气。目标体力低于 35% 时引爆追加 26% 的「夜蔷薇处刑」。姝的移速、斗气回复更高，受伤 -9%。',dmgMul:1.1,defMul:.91,dregen:.44,meterMul:1.22,rose:true},
  sig:{cmd:'蔷薇·刺心肘',aa:'夜蔷薇·升华',lowu:'地走·丝影',exlow:'EX·双生蔷薇',quake:'夜幕·花海',airu:'空中·丝刃',dive:'黑玫瑰·坠',lp2:'姝·连环掌',step:'猫步进',parry:'绫罗架',dashlp:'疾姝掌',route:'连携·蔷薇夜宴'},
  mv:{
-  lp:{pose:'jab',startup:3,dmg:40},lp2:{pose:'jab2',dmg:36},clp:{pose:'cjab',dmg:36},
-  mk:{pose:'frontkick',dmg:68,startup:6},step:{pose:'step',dmg:64},hk:{pose:'roundhouse',dmg:112,startup:11,box:[24,90,-108,-58]},
-  cmk:{pose:'ckick',dmg:62},chk:{pose:'sweep',dmg:94,knockdown:true},
-  cmd:{pose:'overhead',dmg:110,startup:10,armor:[4,20],lunge:[4,16,12],box:[16,96,-108,-42]},
-  aa:{pose:'rise',dmg:104,invuln:14},ex:{hits:3,dmg:34,pattern:'fan',pose:'jab2'},o:{kind:'rush',pose:'frontkick',dmg:126,armor:[2,22]},
-  quake:{pose:'quake',dmg:118,box:[-98,104,-46,0]},dive:{pose:'airkick',dmg:98}
+  lp:{pose:'jab',startup:3,dmg:43},lp2:{pose:'jab2',dmg:39},clp:{pose:'cjab',dmg:39},
+  mk:{pose:'frontkick',dmg:74,startup:6},step:{pose:'step',dmg:69},hk:{pose:'roundhouse',dmg:120,startup:11,box:[24,90,-108,-58]},
+  cmk:{pose:'ckick',dmg:67},chk:{pose:'sweep',dmg:100,knockdown:true},
+  cmd:{pose:'overhead',dmg:118,startup:10,armor:[4,20],lunge:[4,16,12],box:[16,96,-108,-42]},
+  aa:{pose:'rise',dmg:112,invuln:14},ex:{hits:3,dmg:38,pattern:'fan',pose:'jab2'},o:{kind:'rush',pose:'frontkick',dmg:142,armor:[2,22]},
+  quake:{pose:'quake',dmg:126,box:[-98,104,-46,0]},dive:{pose:'airkick',dmg:106}
  },
- mech:{id:'rose',name:'夜蔷薇契约',max:3,desc:'技能命中刻下蔷薇印记（必杀/EX 每次 2 枚）。满 3 枚绽放「夜蔷薇之拥」：追加 33% 伤害、禁足对手 46 帧并回复 4.5% 最大体力。U 丝影裂帛可贯穿；EX 蔷薇荆棘追踪；O 夜蔷薇·绞杀踢霸体突进。'},
+ mech:{id:'rose',name:'夜蔷薇契约',max:3,desc:'命中刻下蔷薇印记（必杀/EX 每次 2 枚），每枚使姝对目标伤害 +4.5%。满 3 枚绽放「夜蔷薇之拥」：追加 42% 伤害、禁足 56 帧、回复 7% 最大体力与 8 点斗气；目标体力低于 35% 时追加「夜蔷薇处刑」。U 丝影裂帛可贯穿；EX 蔷薇荆棘追踪；O 夜蔷薇·绞杀踢霸体突进。'},
  bio:'珍品级。午夜的霓虹照不透她的黑丝与红唇，只照得见那朵尚未绽开的蔷薇。她抬起高跟鞋尖，像在衡量一件艺术品的价格——然后你才发现，自己就是那件艺术品。'
 };
 const SHU_SKINS=[
@@ -375,28 +375,32 @@ const GAL_KIT_FROST={
 function galPillarSafe(x,col,w){const A=galApi();if(A.addPillar)A.addPillar(x,col,w);}
 
 const GAL_KIT_SHU={
- trait:'【夜蔷薇】技能命中刻下蔷薇印记（必杀 2 枚），满 3 枚绽放「夜蔷薇之拥」：追加 33% 伤害、缠绕禁足并回复 4.5% 最大体力。U 丝影裂帛贯穿；EX 蔷薇荆棘追踪；O 夜蔷薇·绞杀踢霸体突进。',
+ trait:'【夜蔷薇】命中刻下蔷薇印记（必杀 2 枚），每枚使姝对目标伤害 +4.5%；满 3 枚绽放「夜蔷薇之拥」：追加 42% 伤害、缠绕禁足 56 帧、回复 7% 最大体力与 8 点斗气。目标体力低于 35% 时追加「夜蔷薇处刑」（26% 伤害）。U 丝影裂帛贯穿；EX 蔷薇荆棘追踪；O 夜蔷薇·绞杀踢霸体突进。',
  onStart(f,k,m){const g=galGround();
   if(k==='proj'||k==='ex'||k==='lowu'||k==='exlow'){for(let i=0;i<4;i++)galP({type:'petal',x:f.x+f.facing*32,y:g-66,vx:f.facing*galRnd(1,4),vy:galRnd(-2,.4),life:22,max:22,size:galRnd(2.6,4.8),col:i%2?f.pal.fx:f.pal.fx2});galRing(f.x+f.facing*20,g-64,f.pal.fx2,32);}
   if(k==='impact'){galRing(f.x,g-12,f.pal.fx,78);galArc(f.x,g-64,52,-1.4,.4,f.pal.fx2,5,12);}
-  if(f.roseN>=3&&['proj','ex','lowu','exlow','impact','airu'].includes(k)){f.roseN=0;m.roseEmpowered=true;m.dmgMul=(m.dmgMul||1)*1.22;galGlyph(f.x,g-190,'蔷薇盛放',f.pal.fx2,22,24);}
+  if(f.roseN>=3&&['proj','ex','lowu','exlow','impact','airu'].includes(k)){f.roseN=0;m.roseEmpowered=true;m.dmgMul=(m.dmgMul||1)*1.28;galGlyph(f.x,g-190,'蔷薇盛放',f.pal.fx2,22,24);}
  },
- projDeco(p,f,m,spec,ex){p.galRose=true;if(p.shape==='ribbon'){p.pierceProj=true;}if(m.roseEmpowered){p.roseEmpowered=true;p.dmg=Math.round(p.dmg*1.18);p.r=Math.round(p.r*1.25);}},
+ projDeco(p,f,m,spec,ex){p.galRose=true;if(p.shape==='ribbon'){p.pierceProj=true;}if(m.roseEmpowered){p.roseEmpowered=true;p.dmg=Math.round(p.dmg*1.24);p.r=Math.round(p.r*1.3);}},
  onHit(att,def,m,px,py,isProj){
   if(m.noElem)return;const A=galApi(),G=galG(),g=galGround();
   galRing(px,py,att.pal.fx2,36);
   for(let i=0;i<2;i++)galP({type:'petal',x:px+galRnd(-10,10),y:py+galRnd(-10,10),vx:galRnd(-2.4,2.4),vy:galRnd(-2.6,.4),life:22,max:22,size:galRnd(2.4,4.4),col:i?att.pal.fx:att.pal.fx2});
   const heavyHit=(!isProj&&(m.kin==='rush'||m.kin==='pass'||m.kin==='drush'))||m.roseEmpowered||(isProj&&m.proj&&m.proj.roseEmpowered);
   let add=heavyHit?2:1;
-  def.shuN=(def.shuN||0)+add;def.shuT=240;
+  def.shuN=(def.shuN||0)+add;def.shuT=300;
   if(def.shuN>=3){def.shuN=0;def.shuT=0;
    galGlyph(def.x,g-184,'夜蔷薇之拥',att.pal.fx2,27,30);
    galRing(def.x,g-62,att.pal.fx,126);galRing(def.x,g-62,att.pal.fx2,76);galShock(def.x,g-8,136,att.pal.fx,20);
    for(let i=0;i<10;i++)galP({type:'petal',x:def.x+galRnd(-34,34),y:g-galRnd(18,100),vx:galRnd(-4,4),vy:galRnd(-4,1.4),life:galRnd(24,34),max:34,size:galRnd(3.4,6),col:i%2?att.pal.fx:att.pal.fx2});
-   A.resolveHit(att,def,{dmg:Math.max(8,Math.round((m.dmg||45)*.33)),hs:24,bs:16,push:7,level:'mid',special:true,chip:12,hitstop:5,shake:6,sfx:'hitH',noElem:true},px,py,isProj);
-   def.rootT=Math.max(def.rootT||0,46);
-   att.hp=Math.min(att.maxHp,att.hp+Math.round(att.maxHp*.045));att.roseN=0;
+   A.resolveHit(att,def,{dmg:Math.max(8,Math.round((m.dmg||45)*.42)),hs:24,bs:16,push:7,level:'mid',special:true,chip:12,hitstop:5,shake:6,sfx:'hitH',noElem:true},px,py,isProj);
+   def.rootT=Math.max(def.rootT||0,56);
+   att.hp=Math.min(att.maxHp,att.hp+Math.round(att.maxHp*.07));att.roseN=0;if(att.gainMeter)att.gainMeter(8);
    if(!G.demo){galText(att.x,g-178,'蔷薇回响 +HP',att.pal.fx2,16);if(A.STATS&&!G.demo&&att.id===0){}}
+   if(def.hp>0&&def.hp<=def.maxHp*.35){
+    galGlyph(def.x,g-214,'夜蔷薇处刑',att.pal.fx,24,28);galRing(def.x,g-62,att.pal.fx,148);galShock(def.x,g-8,124,att.pal.fx2,15);
+    A.resolveHit(att,def,{dmg:Math.max(10,Math.round((m.dmg||45)*.26)),hs:26,bs:16,push:8,level:'low',special:true,chip:14,hitstop:6,shake:7,sfx:'hitH',noElem:true},px,py,isProj);
+   }
   }else{att.roseN=def.shuN;if(!G.demo&&!isProj)galText(def.x,g-164,'蔷薇印记 '+def.shuN+'/3',att.pal.fx2,13);}
  },
  ambient(f){const G=galG();if(G.frame%3===0)galP({type:'petal',x:f.x+galRnd(-42,42),y:galGround()+f.y-galRnd(8,112),vx:galRnd(-.8,.1),vy:galRnd(.25,.8),life:44,max:44,size:galRnd(2.4,4.4),col:G.frame%6?f.pal.fx:f.pal.fx2});if(G.frame%16===0)galP({type:'pstar',x:f.x+galRnd(-28,28),y:galGround()+f.y-galRnd(30,100),vx:0,vy:galRnd(-.8,-.2),life:24,max:24,size:galRnd(2,3.6),col:f.pal.fx2});}
@@ -421,7 +425,7 @@ function galUpdateFighter(f){
   if(lk==='qingteng')f.dmgBonus=opp.rootT>0?1.12:1;
   else if(lk==='xianyue')f.dmgBonus=opp.moonT>0?1.10:1;
   else if(lk==='frostmoon')f.dmgBonus=(opp.frozen>0||(opp.chillN||0)>=3)?1.14:1;
-  else if(lk==='shu')f.roseN=opp.shuN||0;
+  else if(lk==='shu'){const rn=opp.shuN||0;f.roseN=rn;f.dmgBonus=1+Math.min(3,rn)*.045+(opp.rootT>0?.08:0);}
   if(lk==='qingteng'&&f.vineField&&f.vineField.t>0){
    const vf=f.vineField,gr=galGround();vf.t--;
    if(vf.t%24===0&&opp.state!=='ko'&&Math.abs(opp.x-vf.x)<160&&opp.hp>0){
@@ -1100,21 +1104,31 @@ function gvHairFront(c,pal,t,simple,look,f){
    c.strokeStyle=tr;c.lineWidth=1.55;c.beginPath();c.moveTo(7.6,-14.2);c.lineTo(10.8,-16.6);c.stroke();c.fillStyle=tr;c.beginPath();c.arc(7.6,-14.2,.95,0,Math.PI*2);c.fill();
   }
  }
+ // V20 共同发丝精修：柔和轮廓高光 + 两缕随动的空气碎发，减少头盔感
+ if(!simple){
+  c.save();c.lineCap='round';
+  c.globalAlpha=.42;c.strokeStyle=hl;c.lineWidth=1.05;c.beginPath();c.moveTo(-7.4,-12.2);c.quadraticCurveTo(-1.0,-17.5,7.0,-12.6);c.stroke();
+  c.globalAlpha=.25;c.lineWidth=.8;c.beginPath();c.moveTo(-5.6,-13.4);c.quadraticCurveTo(.2,-16.3,5.9,-13.4);c.stroke();
+  c.globalAlpha=.78;c.strokeStyle=hair;c.lineWidth=1.05;c.beginPath();c.moveTo(-9.15,-2.2);c.quadraticCurveTo(-11.0+sw,2.2,-9.8+sw,5.8);c.stroke();
+  c.globalAlpha=.6;c.lineWidth=.8;c.beginPath();c.moveTo(9.8,-2.8);c.quadraticCurveTo(11.6+sw*.4,1.3,10.7+sw*.4,4.2);c.stroke();
+  c.restore();
+ }
 }
 
 /* ---------- 写实骨相 × 漫画大眼：七人专属面容 ---------- */
 function gvHeadPath(c){
- c.beginPath();c.moveTo(-8.4,-9.5);
- c.bezierCurveTo(-4.6,-15.0,5.4,-15.8,9.8,-11.3);
- c.quadraticCurveTo(12.2,-8.3,10.7,-3.4);
- c.lineTo(11.5,1.5);c.lineTo(13.3,4.1);c.lineTo(11.2,5.25);
- c.quadraticCurveTo(11.2,8.6,8.5,11.25);
- c.quadraticCurveTo(5.2,14.25,.7,13.4);
- c.quadraticCurveTo(-5.4,12.35,-9.1,6.8);
- c.quadraticCurveTo(-11.35,1.8,-10.25,-3.3);
+ // V20：收窄下颌、抬高颏点，脸型从偏长方的“面具感”改为柔和鹅蛋脸。
+ c.beginPath();c.moveTo(-8.35,-9.15);
+ c.bezierCurveTo(-4.55,-14.65,5.25,-15.4,9.55,-10.95);
+ c.quadraticCurveTo(11.95,-8.1,10.55,-3.2);
+ c.lineTo(11.05,1.25);c.lineTo(12.15,3.55);c.lineTo(10.7,4.7);
+ c.quadraticCurveTo(10.65,7.9,8.05,10.5);
+ c.quadraticCurveTo(4.75,13.0,.7,12.3);
+ c.quadraticCurveTo(-5.65,11.4,-8.85,6.05);
+ c.quadraticCurveTo(-11.0,1.45,-10.0,-3.35);
  c.closePath();
 }
-function gvHead(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
+function gvHeadLegacy(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
  const skin=pal.arm||'#f2cdb8',skinD=cr7Shade(skin,.73),skinL=cr7Light(skin,.24),hair=pal.hair||'#39242f',tr=pal.trim||'#ffd166',fx=pal.fx||'#ff8fc2',fx2=pal.fx2||'#fff';
  const iris=(pal.eye&&pal.eye!=='#ffffff')?pal.eye:(look==='shu'?'#ff557f':'#ffd166'),lip=pal.lip||(look==='shu'?'#a5102e':cr7MixHex(fx,'#a2244e',.55));
  const mv=f.move,shout=!!(mv&&(mv.special||mv.super)&&f.moveT>=Math.max(2,(mv.startup||0)-2)&&f.moveT<=(mv.startup||0)+(mv.active||0)+8);
@@ -1123,7 +1137,7 @@ function gvHead(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
  c.strokeStyle=gvEdge(pal);c.lineWidth=7.5;c.lineCap='round';c.beginPath();c.moveTo(nx-1.2,ny+1.6);c.lineTo(hcx-2,hcy+8.4);c.stroke();
  c.strokeStyle=cr7Shade(skin,.82);c.lineWidth=5.6;c.beginPath();c.moveTo(nx-1.1,ny+2);c.lineTo(hcx-1.8,hcy+8);c.stroke();
  if(!simple){c.strokeStyle=cr7RGBA(skinL,.42);c.lineWidth=1.2;c.beginPath();c.moveTo(nx-2,ny+4);c.lineTo(hcx-2.6,hcy+9);c.stroke();}
- c.save();c.translate(hcx,hcy);c.rotate(cr7Clamp(f._gvLean*.48+cr7Clamp(-(f.vy||0)*.01,-.1,.1),-.48,.48));c.scale(.93,.93);
+ c.save();c.translate(hcx,hcy);c.rotate(cr7Clamp(f._gvLean*.48+cr7Clamp(-(f.vy||0)*.01,-.1,.1),-.48,.48));c.scale(.905,.92);
  // 耳
  c.fillStyle=cr7Shade(skin,.84);c.strokeStyle='rgba(40,18,20,.72)';c.lineWidth=.85;c.beginPath();c.ellipse(-8.85,2.15,2.15,3.35,-.12,0,Math.PI*2);c.fill();c.stroke();
  c.strokeStyle=cr7Shade(skin,.58);c.lineWidth=.75;c.beginPath();c.arc(-8.62,1.8,1.35,-1.2,1.25);c.stroke();
@@ -1139,29 +1153,30 @@ function gvHead(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
  const bl=c.createRadialGradient(2.2,4.8,0,2.2,4.8,5.4);bl.addColorStop(0,cr7RGBA(look==='shu'?'#ff6b85':'#ff8a9a',look==='shu'?.24:.38));bl.addColorStop(1,cr7RGBA('#ff8a9a',0));c.fillStyle=bl;c.beginPath();c.ellipse(2.2,4.7,5.4,3.2,0,0,Math.PI*2);c.fill();
  c.restore();
  // 眼睛（漫画大眼 + 纤长睫毛）
- const open=shout?1.08:(look==='shu'?.68:.96),ey=-2.35,ex=6.05;
+ const open=shout?1.0:(look==='shu'?.62:.84),ey=-2.25,ex=5.9;
  if(!simple){const eg=c.createRadialGradient(ex,ey-.2,0,ex,ey,.4,8);eg.addColorStop(0,cr7RGBA(fx,.3));eg.addColorStop(1,cr7RGBA(fx,0));c.fillStyle=eg;c.fillRect(ex-8,ey-6,16,12);}
- c.fillStyle='#fff8f4';c.beginPath();c.moveTo(ex-3.45,ey+.28);c.quadraticCurveTo(ex-.55,ey-2.55*open,ex+3.5,ey-.7*open);c.quadraticCurveTo(ex+1.0,ey+1.65*open,ex-3.45,ey+.28);c.closePath();c.fill();
- const ig=c.createLinearGradient(0,ey-1.5*open,0,ey+1.5*open);ig.addColorStop(0,cr7Shade(iris,.55));ig.addColorStop(.55,iris);ig.addColorStop(1,cr7Light(iris,.45));c.fillStyle=ig;c.beginPath();c.ellipse(ex+.25,ey-.15,1.45*open,1.7*open,0,0,Math.PI*2);c.fill();
- c.fillStyle='#1c1018';c.beginPath();c.ellipse(ex+.3,ey-.15,.68*open,.88*open,0,0,Math.PI*2);c.fill();
- c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(ex-.15,ey-.7*open,.48,0,Math.PI*2);c.fill();c.beginPath();c.arc(ex+.85,ey+.3*open,.22,0,Math.PI*2);c.fill();
+ c.fillStyle='#fff8f4';c.beginPath();c.moveTo(ex-3.1,ey+.27);c.quadraticCurveTo(ex-.4,ey-2.42*open,ex+3.15,ey-.62*open);c.quadraticCurveTo(ex+.9,ey+1.55*open,ex-3.1,ey+.27);c.closePath();c.fill();
+ const ig=c.createLinearGradient(0,ey-1.4*open,0,ey+1.35*open);ig.addColorStop(0,cr7Shade(iris,.48));ig.addColorStop(.55,iris);ig.addColorStop(1,cr7Light(iris,.5));c.fillStyle=ig;c.beginPath();c.ellipse(ex+.2,ey-.12,1.25*open,1.45*open,0,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(30,15,28,.72)';c.beginPath();c.ellipse(ex+.22,ey-.06,.8*open,1.02*open,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#1c1018';c.beginPath();c.ellipse(ex+.24,ey-.11,.58*open,.76*open,0,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(ex-.18,ey-.58*open,.43,0,Math.PI*2);c.fill();c.beginPath();c.arc(ex+.78,ey+.25*open,.19,0,Math.PI*2);c.fill();
  // 上睫毛 / 眼线 / 眼尾
- c.strokeStyle='#271319';c.lineWidth=1.55;c.lineCap='round';c.beginPath();c.moveTo(ex-3.65,ey+.25);c.quadraticCurveTo(ex-.5,ey-2.62*open,ex+3.55,ey-.72*open);c.stroke();
- c.lineWidth=1.25;c.beginPath();c.moveTo(ex+3.4,ey-.68*open);c.quadraticCurveTo(ex+4.9,ey-1.55*open,ex+5.75,ey-1.9*open);c.stroke();
- c.lineWidth=.75;c.globalAlpha=.65;c.beginPath();c.moveTo(ex-3.1,ey+.45);c.quadraticCurveTo(ex+.1,ey+1.55*open,ex+2.6,ey+.55*open);c.stroke();c.globalAlpha=1;
+ c.strokeStyle='#271319';c.lineWidth=1.38;c.lineCap='round';c.beginPath();c.moveTo(ex-3.25,ey+.24);c.quadraticCurveTo(ex-.42,ey-2.48*open,ex+3.24,ey-.63*open);c.stroke();
+ c.lineWidth=1.1;c.beginPath();c.moveTo(ex+3.1,ey-.58*open);c.quadraticCurveTo(ex+4.42,ey-1.32*open,ex+5.22,ey-1.6*open);c.stroke();
+ c.lineWidth=.65;c.globalAlpha=.52;c.beginPath();c.moveTo(ex-2.82,ey+.42);c.quadraticCurveTo(ex+.05,ey+1.4*open,ex+2.35,ey+.5*open);c.stroke();c.globalAlpha=1;
  // 眉毛
- c.strokeStyle=cr7MixHex(hair,'#3a1b20',.45);c.lineWidth=look==='shu'?1.55:1.35;c.lineCap='round';c.beginPath();c.moveTo(2.3,-5.9);c.quadraticCurveTo(5.2,-7.4,9.6,-6.3);c.stroke();
+ c.strokeStyle=cr7MixHex(hair,'#3a1b20',.4);c.lineWidth=look==='shu'?1.4:1.18;c.lineCap='round';c.beginPath();c.moveTo(2.85,-5.7);c.quadraticCurveTo(5.2,-6.92,9.05,-5.95);c.stroke();
  // 鼻子
- c.strokeStyle=cr7RGBA(skinD,.9);c.lineWidth=1.0;c.lineCap='round';c.beginPath();c.moveTo(9.2,-.3);c.quadraticCurveTo(10.4,2.1,11.8,4.1);c.quadraticCurveTo(10.3,5.0,8.7,4.65);c.stroke();
- c.fillStyle=cr7RGBA('#341820',.72);c.beginPath();c.ellipse(9.45,4.5,1.0,.48,.12,0,Math.PI*2);c.fill();
+ c.strokeStyle=cr7RGBA(skinD,.76);c.lineWidth=.86;c.lineCap='round';c.beginPath();c.moveTo(9.35,-.25);c.quadraticCurveTo(10.15,1.95,11.25,3.7);c.quadraticCurveTo(10.1,4.4,8.85,4.08);c.stroke();
+ c.fillStyle=cr7RGBA('#341820',.58);c.beginPath();c.ellipse(9.32,4.0,.82,.4,.1,0,Math.PI*2);c.fill();
  // 嘴唇
  if(shout){c.fillStyle='#3a161c';c.beginPath();c.ellipse(5.6,8.3,3.1,2.2,.06,0,Math.PI*2);c.fill();c.fillStyle='#fff7ee';c.beginPath();c.moveTo(3.0,7.3);c.quadraticCurveTo(5.7,6.8,8.1,7.3);c.lineTo(8.0,8.05);c.quadraticCurveTo(5.6,7.55,3.15,8.1);c.closePath();c.fill();}
  else{
-  c.fillStyle=lip;c.beginPath();c.moveTo(2.9,7.85);c.quadraticCurveTo(4.5,6.9,6.0,7.35);c.quadraticCurveTo(7.3,6.96,9.45,6.35);c.quadraticCurveTo(7.5,8.3,5.2,8.65);c.closePath();c.fill();
-  c.fillStyle=cr7Light(lip,.22);c.beginPath();c.ellipse(6.0,8.75,2.4,.92,.1,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(255,255,255,.48)';c.beginPath();c.ellipse(6.0,8.48,.95,.3,.1,0,Math.PI*2);c.fill();
-  c.strokeStyle=cr7Shade(lip,.62);c.lineWidth=.85;c.beginPath();c.moveTo(2.9,7.85);c.quadraticCurveTo(5.9,8.95,9.4,6.4);c.stroke();
-  c.strokeStyle=cr7RGBA(lip,.65);c.lineWidth=1.1;c.beginPath();c.moveTo(9.4,6.35);c.quadraticCurveTo(10.4,6.05,11.0,6.4);c.stroke();
+  c.fillStyle=lip;c.beginPath();c.moveTo(3.35,7.72);c.quadraticCurveTo(4.75,6.92,6.15,7.25);c.quadraticCurveTo(7.35,6.92,8.86,6.48);c.quadraticCurveTo(7.15,8.1,5.2,8.38);c.closePath();c.fill();
+  c.fillStyle=cr7Light(lip,.22);c.beginPath();c.ellipse(5.75,8.47,2.0,.76,.1,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.42)';c.beginPath();c.ellipse(5.72,8.22,.8,.24,.1,0,Math.PI*2);c.fill();
+  c.strokeStyle=cr7RGBA(cr7Shade(lip,.62),.76);c.lineWidth=.72;c.beginPath();c.moveTo(3.35,7.72);c.quadraticCurveTo(5.7,8.58,8.86,6.48);c.stroke();
+  c.strokeStyle=cr7RGBA(lip,.55);c.lineWidth=.95;c.beginPath();c.moveTo(8.86,6.48);c.quadraticCurveTo(9.7,6.22,10.2,6.5);c.stroke();
  }
  if(look==='shu'){c.fillStyle='rgba(50,22,28,.72)';c.beginPath();c.arc(2.4,3.8,.75,0,Math.PI*2);c.fill();}
  gvHairFront(c,pal,t,simple,look,f);
@@ -1175,6 +1190,101 @@ function gvHead(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
  else if(look==='shu'){c.strokeStyle=tr;c.lineWidth=1.1;c.beginPath();c.moveTo(-8.7,5.1);c.lineTo(-8.7,9);c.stroke();gvDiamond(c,-8.7,9.4,1.4,2.2,tr);}
  c.restore();
  if(!simple&&f.meter>=100){const g=c.createRadialGradient(hcx+3,hcy-4,0,hcx+3,hcy-4,22);g.addColorStop(0,cr7RGBA(fx2,.16));g.addColorStop(1,cr7RGBA(fx2,0));c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(hcx-20,hcy-26,46,48);c.restore();}
+}
+/* ============================================================
+   V20 · 六女主与姝：正面偏三分之二的新面容
+   对称双眼、柔和鹅蛋脸、更小的虹膜与清晰但不过量的眼线；
+   旧 gvHead 改名为 gvHeadLegacy 保留作回退参照。
+   ============================================================ */
+function gvHeadPathV20(c){
+ c.beginPath();c.moveTo(0,-14.75);
+ c.bezierCurveTo(5.4,-14.85,10.0,-11.35,10.65,-5.55);
+ c.bezierCurveTo(11.4,-2.95,11.05,.5,10.25,3.45);
+ c.bezierCurveTo(9.7,7.0,7.55,10.45,4.15,12.4);
+ c.bezierCurveTo(2.15,13.45,.05,13.55,-1.55,13.1);
+ c.bezierCurveTo(-4.85,12.1,-8.65,8.55,-10.0,3.9);
+ c.bezierCurveTo(-11.2,-.55,-10.7,-6.5,-7.35,-10.3);
+ c.bezierCurveTo(-5.2,-13.15,-2.65,-14.65,0,-14.75);c.closePath();
+}
+function gvHead(c,f,pal,hcx,hcy,nx,ny,t,simple,look){
+ const skin=pal.arm||'#f2cdb8',skinD=cr7Shade(skin,.76),skinL=cr7Light(skin,.28),hair=pal.hair||'#39242f',tr=pal.trim||'#ffd166',fx=pal.fx||'#ff8fc2',fx2=pal.fx2||'#fff';
+ const iris=(pal.eye&&pal.eye!=='#ffffff')?pal.eye:(look==='shu'?'#ff627f':'#ffd166');
+ const lip=pal.lip||(look==='shu'?'#a5102e':'#b84d67');
+ const mv=f.move,shout=!!(mv&&(mv.special||mv.super)&&f.moveT>=Math.max(2,(mv.startup||0)-2)&&f.moveT<=(mv.startup||0)+(mv.active||0)+8);
+ const lean=leanSafe(f,openPose(f));
+ // 颈部：柔和的咽部过渡
+ c.strokeStyle=gvEdge(pal);c.lineWidth=7.2;c.lineCap='round';c.beginPath();c.moveTo(nx-1.2,ny+1.6);c.lineTo(hcx-1.4,hcy+8.5);c.stroke();
+ c.strokeStyle=cr7Shade(skin,.82);c.lineWidth=5.25;c.beginPath();c.moveTo(nx-1.1,ny+2);c.lineTo(hcx-1.3,hcy+8);c.stroke();
+ if(!simple){c.strokeStyle=cr7RGBA(skinL,.4);c.lineWidth=1.0;c.beginPath();c.moveTo(nx-2,ny+4);c.lineTo(hcx-2.0,hcy+9);c.stroke();}
+ c.save();c.translate(hcx,hcy);c.rotate(cr7Clamp(lean*.42+cr7Clamp(-(f.vy||0)*.008,-.08,.08),-.4,.4));c.scale(.9,.915);
+ // 双耳 + 耳廓
+ for(const sd of [-1,1]){
+  c.fillStyle=cr7Shade(skin,.84);c.strokeStyle='rgba(40,18,22,.62)';c.lineWidth=.8;c.beginPath();c.ellipse(sd*9.55,2.1,1.75,2.9,sd*.1,0,Math.PI*2);c.fill();c.stroke();
+  if(!simple){c.strokeStyle=cr7RGBA(skinD,.62);c.lineWidth=.7;c.beginPath();c.arc(sd*9.55,1.8,1.0,sd>0?-1.2:2.0,sd>0?1.2:4.2);c.stroke();}
+ }
+ // 脸：柔和渐变 + 浅描边
+ const fg=c.createLinearGradient(-7,-11,7,13);fg.addColorStop(0,skinL);fg.addColorStop(.52,skin);fg.addColorStop(1,skinD);
+ c.fillStyle=fg;gvHeadPathV20(c);c.fill();c.strokeStyle='rgba(46,23,30,.8)';c.lineWidth=.98;c.stroke();
+ c.save();gvHeadPathV20(c);c.clip();
+ // 下颌与两颊的柔和体块；避免先前大块腮影造成“面具感”
+ c.fillStyle='rgba(70,32,40,.07)';c.beginPath();c.ellipse(-7.0,3.8,2.9,5.4,-.16,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(7.4,3.6,2.7,5.1,.14,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(255,242,228,.27)';c.beginPath();c.ellipse(-1.4,-6.85,5.2,2.1,-.08,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(255,242,228,.18)';c.beginPath();c.ellipse(0,6.1,3.3,1.5,0,0,Math.PI*2);c.fill();
+ // 两颊腮红
+ for(const sd of [-1,1]){
+  const bx=sd*5.55,by=4.5;const bl=c.createRadialGradient(bx,by,0,bx,by,4.4);
+  bl.addColorStop(0,cr7RGBA(look==='shu'?'#ff6b85':'#ff8a9a',look==='shu'?.27:.31));bl.addColorStop(1,cr7RGBA('#ff8a9a',0));c.fillStyle=bl;c.beginPath();c.ellipse(bx,by,4.4,2.5,0,0,Math.PI*2);c.fill();
+ }
+ c.restore();
+ // 双眼：略呈杏形；眼白、虹膜、瞳孔与双高光分层；左右将眼头略拉开，保留三分之二侧感。
+ const open=shout?1.02:(look==='shu'?.88:1.06),ey=-2.05;
+ for(const sd of [-1,1]){
+  const ex=sd*4.15+.18,wide=sd>0?1.0:.94;
+  if(!simple){const eg=c.createRadialGradient(ex,ey,0,ex,ey,7);eg.addColorStop(0,cr7RGBA(fx,.15));eg.addColorStop(1,cr7RGBA(fx,0));c.fillStyle=eg;c.fillRect(ex-7,ey-6,14,12);}
+  c.save();c.translate(ex,ey);c.scale(sd*wide,1);
+  // 眼白 — 眼头低、眼尾微挑
+  c.fillStyle='#fff9f4';c.beginPath();c.moveTo(-2.78,.24);c.quadraticCurveTo(-.5,-2.28*open,2.82,-.5*open);c.quadraticCurveTo(.95,1.7*open,-2.78,.24);c.closePath();c.fill();
+  // 虹膜
+  const ig=c.createLinearGradient(0,-1.5*open,0,1.5*open);ig.addColorStop(0,cr7Shade(iris,.55));ig.addColorStop(.6,iris);ig.addColorStop(1,cr7Light(iris,.55));c.fillStyle=ig;c.beginPath();c.ellipse(.16,-.05,1.3*open,1.56*open,0,0,Math.PI*2);c.fill();
+  // 上眼睑压住虹膜顶部，避免“瞪眼”
+  c.fillStyle='rgba(36,18,28,.72)';c.beginPath();c.ellipse(.2,-.08,.76*open,.96*open,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#150d15';c.beginPath();c.ellipse(.22,-.1,.55*open,.72*open,0,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(-.22,-.48*open,.42,0,Math.PI*2);c.fill();c.beginPath();c.arc(.68,.24*open,.18,0,Math.PI*2);c.fill();
+  // 上眼线 / 眼尾 / 下眼睑
+  c.strokeStyle='#2a171e';c.lineWidth=look==='shu'?1.2:1.02;c.lineCap='round';c.beginPath();c.moveTo(-2.88,.2);c.quadraticCurveTo(-.42,-2.38*open,2.84,-.5*open);c.stroke();
+  c.lineWidth=look==='shu'?1.02:.82;c.beginPath();c.moveTo(2.68,-.43*open);c.quadraticCurveTo(3.5,-.78*open,3.95,-.98*open);c.stroke();
+  c.lineWidth=.5;c.globalAlpha=.33;c.beginPath();c.moveTo(-2.4,.46);c.quadraticCurveTo(.1,1.38*open,2.2,.38*open);c.stroke();c.globalAlpha=1;
+  if(!simple){c.strokeStyle=cr7RGBA(iris,.36);c.lineWidth=.52;c.beginPath();c.arc(0,-.2,1.28*open,3.65,5.7);c.stroke();}
+  c.restore();
+  // 眉毛：眉峰克制，女角色的细长弧
+  c.save();c.translate(ex,-5.35);c.scale(sd,1);c.strokeStyle=cr7MixHex(hair,'#3a1b20',.32);c.lineWidth=look==='shu'?.92:.78;c.lineCap='round';c.beginPath();c.moveTo(-1.65,.3);c.quadraticCurveTo(.2,-.4,2.35,.04);c.stroke();c.restore();
+ }
+ // 鼻子：中央偏右的小鼻头与浅线，而不是侧脸的大鼻梁
+ c.strokeStyle=cr7RGBA(skinD,.72);c.lineWidth=.82;c.lineCap='round';c.beginPath();c.moveTo(1.1,1.25);c.quadraticCurveTo(1.5,2.7,1.95,3.8);c.quadraticCurveTo(1.15,4.3,.15,3.95);c.stroke();
+ c.fillStyle=cr7RGBA('#4a2228',.34);c.beginPath();c.ellipse(.38,4.16,.62,.27,.05,0,Math.PI*2);c.fill();
+ // 嘴唇：缩小横向宽度，强调唇峰；Shu 为更鲜明的红唇
+ if(shout){
+  c.fillStyle='#3a161c';c.beginPath();c.ellipse(.55,8.35,2.45,1.85,.02,0,Math.PI*2);c.fill();
+  c.fillStyle='#fff7ee';c.beginPath();c.moveTo(-1.45,7.58);c.quadraticCurveTo(.62,7.08,2.54,7.55);c.lineTo(2.48,8.16);c.quadraticCurveTo(.5,7.72,-1.38,8.24);c.closePath();c.fill();
+ }else{
+  c.fillStyle=lip;c.beginPath();c.moveTo(-2.22,7.72);c.quadraticCurveTo(-1.0,7.04,.15,7.31);c.quadraticCurveTo(1.32,7.05,2.96,6.55);c.quadraticCurveTo(1.2,8.22,-.75,8.55);c.closePath();c.fill();
+  c.fillStyle=cr7Light(lip,.28);c.beginPath();c.ellipse(.2,8.6,1.55,.62,.03,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.42)';c.beginPath();c.ellipse(.05,8.33,.62,.22,.03,0,Math.PI*2);c.fill();
+  c.strokeStyle=cr7RGBA(lip,.64);c.lineWidth=.72;c.beginPath();c.moveTo(2.96,6.55);c.quadraticCurveTo(3.62,6.28,4.08,6.46);c.stroke();
+ }
+ if(look==='shu'){c.fillStyle='rgba(58,25,30,.55)';c.beginPath();c.arc(4.55,4.5,.62,0,Math.PI*2);c.fill();}
+ // 发型绘制在脸之后（原有每种角色的专属刘海/发饰），然后加一层柔和的头发高光
+ gvHairFront(c,pal,t,simple,look,f);
+ // 耳饰
+ if(look==='hiou')gvFlower(c,-9.0,6.3,2.35,tr,fx,.3);
+ else if(look==='seiri')gvStar(c,-9.0,6.3,2.65,1.05,4,.2,tr);
+ else if(look==='qingteng')gvLeaf(c,-9.0,5.2,4.6,1.65,1.15,cr7Light(pal.fx||'#37d486',.2),tr);
+ else if(look==='chao'){c.fillStyle='#e8ffff';c.beginPath();c.arc(-9.0,6.1,1.55,0,Math.PI*2);c.fill();}
+ else if(look==='xianyue')gvCrescent(c,-9.0,6.4,2.35,tr,.3);
+ else if(look==='frostmoon')gvSnow(c,-9.0,6.2,2.05,tr,t*.01);
+ else if(look==='shu'){c.strokeStyle=tr;c.lineWidth=1.05;c.beginPath();c.moveTo(-8.8,5.1);c.lineTo(-8.8,8.7);c.stroke();gvDiamond(c,-8.8,9.1,1.3,2.0,tr);}
+ c.restore();
+ if(!simple&&f.meter>=100){const g=c.createRadialGradient(hcx+3,hcy-4,0,hcx+3,hcy-4,22);g.addColorStop(0,cr7RGBA(fx2,.13));g.addColorStop(1,cr7RGBA(fx2,0));c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(hcx-20,hcy-26,46,48);c.restore();}
 }
 function leanSafe(f,p){return f._gvLean||0;}
 function openPose(f){return 0;}

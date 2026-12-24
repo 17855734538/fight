@@ -1,21 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
-
-function loadBrowserModules() {
-  const window = { dispatchEvent() {}, addEventListener() {} };
-  const context = vm.createContext({ window, console });
-  vm.runInContext(fs.readFileSync('src/core/plugin-bus.js', 'utf8'), context, { filename: 'plugin-bus.js' });
-  vm.runInContext(fs.readFileSync('src/features/select-tools.js', 'utf8'), context, { filename: 'select-tools.js' });
-  vm.runInContext(fs.readFileSync('src/input/gamepad.js', 'utf8'), context, { filename: 'gamepad.js' });
-  return window;
-}
+// V21: these modules are now true ES Modules with an explicit import graph.
+globalThis.window = { dispatchEvent() {}, addEventListener() {} };
+const { SF7 } = await import('../../src/core/plugin-bus.js');
+await import('../../src/features/select-tools.js');
+await import('../../src/input/gamepad.js');
 const pad = () => ({ buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] });
 
 test('filter helpers: rarity and role can be combined', () => {
-  const window = loadBrowserModules();
-  const core = window.SF7.selectCore;
+  const core = SF7.selectCore;
   const chars = [
     { name: 'A', weapon: 'fist', stats: [4, 4, 3, 2] },
     { name: 'B', weapon: 'bow', stats: [2, 3, 2, 5] },
@@ -29,8 +22,7 @@ test('filter helpers: rarity and role can be combined', () => {
 });
 
 test('Xbox standard mapping covers gameplay and menu contexts', () => {
-  const window = loadBrowserModules();
-  const core = window.SF7.gamepadCore;
+  const core = SF7.gamepadCore;
   const p = pad(); p.buttons[0].pressed = true;
   assert.deepEqual([...core.mapCodes(p, 'title||run')], ['Enter']);
   assert.deepEqual([...core.mapCodes(p, 'select|2|run')], ['KeyJ']);

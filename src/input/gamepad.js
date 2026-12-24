@@ -2,8 +2,7 @@
    The legacy engine listens to KeyboardEvents. This adapter polls the Gamepad API
    on rAF, computes an edge-triggered key set per context, and dispatches normal
    KeyboardEvents so every existing menu, combo and buffer keeps working unchanged. */
-(function () {
-  const SF7 = window.SF7; if (!SF7) return;
+import { SF7 } from '../core/plugin-bus.js';
   const DI = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD' };
   function contextKey(G, SEL) {
     if (G.guideOpen) return 'guide';
@@ -97,4 +96,3 @@
       SF7.gamepad = { mapCodes, contextKey, get state() { return { lastCtx, blocked, prev: [...prev] }; }, get pad() { try { return [...navigator.getGamepads()].find(Boolean) || null; } catch { return null; } } };
     }
   });
-})();

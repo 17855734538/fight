@@ -34,9 +34,9 @@ npm run test:all            # 以上所有
   - 3D 层同步世界镜头缩放、水平镜头与屏幕震动
   - 换皮肤、离场、上下文丢失时释放几何/材质/骨架实例；低帧率时自动降为 1× 渲染比例
 - **Blender glTF 神化·许文磊**：
-  - [assets/divine_xu.glb](assets/divine_xu.glb)（约 940 KB，14.5k 顶点，23 根骨骼，1 个蒙皮网格，8 个动作剪辑）
+  - [assets/divine_xu.glb](assets/divine_xu.glb)（约 1.0 MB，14.5k 顶点，23 根骨骼，1 个蒙皮网格，13 个动作剪辑）
   - 源文件：[blender/divine_xu.blend](blender/divine_xu.blend) 与生成脚本 [blender/build_divine_xu.py](blender/build_divine_xu.py)
-  - 导入 Three.js 后替换为卡通渐变材质、按皮肤重映射配色、生成反向外壳描边；动作包含 Idle / Walk / Run / Slash / Overhead / Super / Hit / Kick
+  - 导入 Three.js 后替换为卡通渐变材质、按皮肤重映射配色、生成反向外壳描边；动作包含 Idle / Walk / Run / Slash / Overhead / Super / Hit / Kick / Intro / Win / Block / Jump / Dash
   - 设置/加载失败时自动回退到 V18 的程序化 3D；原先的 2D 回退仍然保留
 - **工程化**：Git、`package.json`、esbuild 生产构建（hash 资源）、Playwright 4+1 条 E2E、Node 单元测试、glTF Validator 校验
 
@@ -85,7 +85,12 @@ V19 把所有新增 UI/输入功能移到由 `SF7.register()` 管理的插件模
 node tools/validate-assets.mjs
 ```
 
-生成器创建 1 个合批的 `DIVINE_XU_MESH`、`RIG_DivineXu` 骨架（23 骨骼）与 8 个动作，导出 GLB 后生成 [blender/divine_xu_preview.png](blender/divine_xu_preview.png)（Workbench 灰模）。glTF Validator：0 error / 0 warning。
+生成器创建 1 个合批的 `DIVINE_XU_MESH`、`RIG_DivineXu` 骨架（23 骨骼）与 13 个动作，导出 GLB 后生成 [blender/divine_xu_preview.png](blender/divine_xu_preview.png)（Workbench 灰模）。glTF Validator：0 error / 0 warning。
+
+### V19.1 追加（本轮）
+- 六位女主与姝改用正面偏三分之二的新鹅蛋脸：对称双眼、更小的虹膜、柔和眼线/眉形、自然唇色与平衡鼻唇比例；旧 `gvHead` 保留为 `gvHeadLegacy` 回退。
+- 神化·许文磊新增 5 个动作剪辑：**Intro / Win / Block / Jump / Dash**（共 13 个），选人预览的 Intro、格挡、跳跃与冲刺使用对应动作；瑶光增加待机重心、上身与持枪手微摆、入场呼吸与浮空起伏。
+- 姝正式加强：体力/攻速/移速、全招式伤害提升；蔷薇印记每枚 +4.5% 伤害；满 3 枚引爆改为 42% 追加伤害、禁足 56 帧、回复 7% 体力并回 8 点斗气；敌人低于 35% 体力追加「夜蔷薇处刑」26% 伤害；U/EX 命中 2 枚印记。
 
 ### 测试说明
 

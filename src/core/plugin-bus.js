@@ -1,10 +1,11 @@
 /* SF7 plugin registry — V19
-   Small, dependency-free extension point for optional UI/input features.
-   Legacy game code stays untouched while features register themselves here. */
-(function (global) {
-  const plugins = [];
-  const listeners = new Map();
-  const SF7 = {
+   ES module (V21): features import this singleton explicitly instead of
+   discovering each other through shared classic-script globals. `window.SF7`
+   is only a debugging mirror; app code uses the live ES module binding. */
+const root = typeof window !== 'undefined' ? window : globalThis;
+const plugins = [];
+const listeners = new Map();
+export const SF7 = {
     version: '19.0.0',
     api: null,
     register(name, definition) {
@@ -19,13 +20,14 @@
         try { if (typeof p.definition.init === 'function') p.definition.init(SF7.api); }
         catch (err) { console.error('[SF7] plugin failed: ' + p.name, err); }
       }
-      const ev = new CustomEvent('sf7:ready', { detail: { version: SF7.version, plugins: plugins.map(p => p.name) } });
-      global.dispatchEvent(ev);
+      if (typeof root.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') {
+        const ev = new CustomEvent('sf7:ready', { detail: { version: SF7.version, plugins: plugins.map(p => p.name) } });
+        root.dispatchEvent(ev);
+      }
       return SF7.api;
     },
     on(name, fn) { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(fn); },
     emit(name, detail) { for (const fn of listeners.get(name) || []) { try { fn(detail); } catch (e) { console.error(e); } } },
     plugins
-  };
-  global.SF7 = SF7;
-})(window);
+};
+if (typeof window !== 'undefined') window.SF7 = SF7;
