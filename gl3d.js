@@ -739,7 +739,97 @@ function glAnimateRig(rig,f,now){
 }
 
 /* ================= 场景、环境光、预览与逐帧同步 ================= */
-function glCreateRig(kind,pal){return kind==='divine'?glBuildDivine(pal):glBuildYaoguang(pal);}
+function glToonGradient(){
+ if(GLX.toonGrad)return GLX.toonGrad;
+ const steps=new Uint8Array([70,70,70,255, 138,138,138,255, 205,205,205,255, 255,255,255,255]);
+ const t=new THREE.DataTexture(steps,4,1,THREE.RGBAFormat);t.minFilter=THREE.NearestFilter;t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;
+ GLX.toonGrad=t;return t;
+}
+function glGltfColor(name,pal){
+ const p=pal||{};
+ const map={M_DARK:p.suit||'#141426',M_GOLD:p.vest||'#ffd166',M_GOLD2:p.vest2||'#a87321',M_IVORY:p.metal||'#fff2d2',M_BLADE:p.metal||'#dffaff',M_CYAN:p.fx2||'#8ff2ff',M_GLOWGOLD:p.fx||'#ffd166',M_HAIR:p.hair||'#fff6df',M_SKIN:p.arm||'#f2d9c5',M_CAPE:glCol(p.scarf||p.vest2||'#9f6b1c').multiplyScalar(.76),M_CAPE2:p.fx||'#ffd166',M_WING_A:p.fx2||'#8ff2ff',M_WING_B:p.fx||'#ffd166',M_CRIMSON:p.vest2||'#9e2038',M_MOUTH:'#8f3149',M_EYEW:'#f8f4ee',M_PUPIL:'#1a1524'};
+ return glCol(map[name]||'#ffffff','#ffffff');
+}
+function glGltfMaterial(name,pal){
+ const c=glGltfColor(name,pal);
+ if(name==='M_CYAN'||name==='M_GLOWGOLD'||name==='M_WING_A'||name==='M_WING_B'){
+  const wing=name==='M_WING_A'||name==='M_WING_B';
+  return new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:wing?.58:.94,side:THREE.DoubleSide,depthWrite:!wing,blending:wing?THREE.AdditiveBlending:THREE.NormalBlending,toneMapped:false});
+ }
+ return new THREE.MeshToonMaterial({color:c,gradientMap:glToonGradient(),side:(name==='M_CAPE'||name==='M_CAPE2'||name==='M_HAIR')?THREE.DoubleSide:THREE.FrontSide});
+}
+function glCreateGltfRig(pal){
+ const g=GLX.gltf;if(!g)return null;
+ let root;
+ try{root=g.SkeletonUtils.clone(g.template);}catch(e){console.warn('[GL3D] glTF clone failed',e);return null;}
+ const rig={kind:'divine-gltf',root:root,pal:pal,gltf:true,mats:[],clips:{},actions:{},mixer:new THREE.AnimationMixer(root),current:null,currentName:''};
+ const meshes=[];root.traverse(o=>{if(o.isMesh||o.isSkinnedMesh)meshes.push(o);});
+ for(const o of meshes){
+  const srcName=(o.material&&o.material.name)||'';
+  const mat=glGltfMaterial(srcName,pal);rig.mats.push(mat);o.material=mat;o.frustumCulled=false;
+  const glow=/M_(CYAN|GLOWGOLD|WING_A|WING_B)/.test(srcName);
+  if(o.isSkinnedMesh&&!glow){
+   const om=new THREE.MeshBasicMaterial({color:0x110b20,side:THREE.BackSide});rig.mats.push(om);
+   try{
+    const ol=new THREE.SkinnedMesh(o.geometry,om);ol.bind(o.skeleton,o.bindMatrix);ol.bindMode=o.bindMode||'attached';ol.frustumCulled=false;ol.scale.setScalar(1.018);ol.position.set(0,0,0);ol.rotation.set(0,0,0);o.add(ol);
+   }catch(e){}
+  }
+ }
+ for(const clip of g.animations){rig.clips[clip.name]=clip;try{rig.actions[clip.name]=rig.mixer.clipAction(clip);}catch(e){}}
+ return rig;
+}
+function glGltfClipName(f){
+ const mv=f.move,st=f.state||'';
+ if(mv){
+  if((mv.active||0)>=40)return 'Super';
+  const pose=String(mv.pose||'').toLowerCase();
+  if(/kick|roundhouse|sweep|step|bicycle|airkick/.test(pose))return 'Kick';
+  if(/overhead|quake|slam|meteor|drush|dive/.test(pose)||mv.kin==='meteor'||mv.kin==='drush')return 'Overhead';
+  return 'Slash';
+ }
+ if(st==='down'||st==='ko'||st==='thrown')return 'Hit';
+ if(f.stun>0)return 'Hit';
+ if(st==='run')return 'Run';if(st==='walk')return 'Walk';
+ return 'Idle';
+}
+function glAnimateGltfRig(rig,f,now,dt){
+ const name=glGltfClipName(f),at=rig.actions[name]||rig.actions.Idle;
+ if(rig.currentName!==name&&at){
+  if(rig.current)rig.current.fadeOut(.08);
+  const loop=name==='Idle'||name==='Walk'||name==='Run';
+  at.reset();at.enabled=true;at.setEffectiveWeight(1);at.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);at.clampWhenFinished=true;
+  at.timeScale=name==='Idle'?1:name==='Walk'?1.15:name==='Run'?1.15:1;
+  const mv=f.move;
+  if(mv&&!loop){const d=at.getClip().duration;const gd=Math.max(.16,(mv.total||24)/60);at.timeScale=Math.min(2.6,Math.max(.55,d/gd));}
+  at.play();rig.current=at;rig.currentName=name;
+ }
+ if(dt>0&&rig.mixer)rig.mixer.update(dt);
+ const facing=(f.facing||1)>=0?1:-1;
+ rig.root.rotation.y=facing*.31+(f.state==='run'?facing*.06:0);
+}
+function glLoadGltfAsset(){
+ if(GLX.gltfPromise)return GLX.gltfPromise;
+ if(location.protocol==='file:'){GLX.gltfStatus='file:// (HTTP required)';return Promise.resolve(null);}
+ GLX.gltfStatus='loading';
+ GLX.gltfPromise=(async()=>{
+  try{
+   const gm=await import(new URL('vendor/three-addons/loaders/GLTFLoader.js',document.baseURI).href);
+   const sk=await import(new URL('vendor/three-addons/utils/SkeletonUtils.js',document.baseURI).href);
+   const res=await fetch(new URL('assets/divine_xu.glb',document.baseURI).href,{cache:'no-store'});if(!res.ok)throw new Error('glb HTTP '+res.status);
+   const buf=await res.arrayBuffer();
+   const gltf=await new gm.GLTFLoader().parseAsync(buf,'');
+   GLX.gltf={template:gltf.scene,animations:gltf.animations,SkeletonUtils:sk};GLX.gltfStatus='ready';
+   if(GLX.pv)GLX.pv.key='';
+   console.info('[GL3D] Blender glTF ready:',gltf.animations.map(a=>a.name).join(', '));
+   return GLX.gltf;
+  }catch(e){GLX.gltfStatus='failed: '+(e&&e.message||e);console.warn('[GL3D] glTF unavailable; procedural Divine stays active',e);return null;}
+ })();
+ return GLX.gltfPromise;
+}
+function glCreateRig(kind,pal){
+ if(kind==='divine'&&GLX.gltf){try{const gr=glCreateGltfRig(pal);if(gr)return gr;}catch(e){console.warn('[GL3D] glTF rig failed, fallback procedural',e);}}
+ return kind==='divine'?glBuildDivine(pal):glBuildYaoguang(pal);
+}
 function glMakeEnv(renderer){
  try{
   const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
@@ -789,8 +879,9 @@ function gl3dInit(SFFX){
   const scene=new T.Scene();const env=glMakeEnv(renderer);if(env)scene.environment=env;glLights(scene);
   const camera=new T.OrthographicCamera(-GW/2,GW/2,GH/2,-GH/2,.1,1000);camera.position.set(0,0,500);camera.lookAt(0,0,0);
   GLX.canvas=canvas;GLX.renderer=renderer;GLX.scene=scene;GLX.camera=camera;GLX.ready=true;
-  canvas.addEventListener('webglcontextlost',function(ev){ev.preventDefault();GLX.ready=false;canvas.style.display='none';console.warn('[GL3D] context lost — fallback 2D');});
+  canvas.addEventListener('webglcontextlost',function(ev){ev.preventDefault();GLX.ready=false;canvas.style.display='none';try{for(const e of GLX.active)glDisposeRig(e.rig);}catch(e){}GLX.active=[];GLX.entries=new WeakMap();console.warn('[GL3D] context lost — fallback 2D');});
   glSetupPreview();
+  glLoadGltfAsset();
   console.info('[GL3D] Three.js r'+T.REVISION+' 3D layer ready');
  }catch(e){GLX.bad=true;GLX.ready=false;console.warn('[GL3D] init failed, 2D fallback active:',e&&e.message||e);}
 }
@@ -799,6 +890,16 @@ function gl3dHandlesFighter(f){
  const Gm=GLX.S&&GLX.S.G;if(!Gm)return false;
  if(f._glPreview)return Gm.screen==='select'&&!!GLX.pv;
  return Gm.screen==='fight';
+}
+function glDisposeRig(rig){
+ if(!rig||!rig.root)return;
+ const mats=new Set(),geos=new Set();
+ try{rig.root.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m)mats.add(m);});}});}catch(e){}
+ if(rig.root.parent)rig.root.parent.remove(rig.root);
+ if(rig.mixer){try{rig.mixer.stopAllAction();rig.mixer.uncacheRoot(rig.root);}catch(e){}}
+ // glTF clones share template geometry; only dispose per-instance materials / outlines.
+ if(!rig.gltf)for(const g of geos){try{g.dispose();}catch(e){}}
+ for(const m of mats){try{if(m.map)m.map.dispose();m.dispose();}catch(e){}}
 }
 function gl3dRenderPreview(now,S,Gm){
  if(!GLX.pv){return;}
@@ -814,8 +915,9 @@ function gl3dRenderPreview(now,S,Gm){
  const idx=S.skinIdx?S.skinIdx(cid):0;
  const pal=S.skinPal?S.skinPal(C.pal,cid,idx):C.pal;
  const key=C.is3D+'|'+cid+'|'+idx;
+ if(C.is3D==='divine'&&GLX.gltf&&GLX.pv.rig&&GLX.pv.rig.kind!=='divine-gltf')GLX.pv.key='';
  if(GLX.pv.key!==key){
-  if(GLX.pv.rig)GLX.pv.scene.remove(GLX.pv.rig.root);
+  if(GLX.pv.rig)glDisposeRig(GLX.pv.rig);
   const rig=glCreateRig(C.is3D,pal);GLX.pv.rig=rig;GLX.pv.scene.add(rig.root);
   rig.root.position.set(0,0,0);rig.root.scale.setScalar(1.0);
   GLX.pv.key=key;GLX.pv.cid=cid;
@@ -823,7 +925,8 @@ function gl3dRenderPreview(now,S,Gm){
  const bw=Math.max(256,Math.round(cr.width*1.55)),bh=Math.max(192,Math.round(cr.height*1.55));
  if(pc.width!==bw||pc.height!==bh){GLX.pv.renderer.setSize(bw,bh,false);GLX.pv.camera.aspect=bw/bh;GLX.pv.camera.updateProjectionMatrix();}
  const fake={animT:(Gm.frame||0)+cid*17,state:'intro',move:null,stun:0,facing:1,y:0,vy:0,divine:C.is3D==='divine'?300:0,guarding:false,pscale:1};
- glAnimateRig(GLX.pv.rig,fake,performance.now());
+ if(GLX.pv.rig.kind==='divine-gltf')glAnimateGltfRig(GLX.pv.rig,fake,performance.now(),.016);
+ else glAnimateRig(GLX.pv.rig,fake,performance.now());
  GLX.pv.rig.root.rotation.y=C.is3D==='divine'?.26:.21;
  GLX.pv.renderer.clear();GLX.pv.renderer.render(GLX.pv.scene,GLX.pv.camera);
 }
@@ -832,8 +935,9 @@ function gl3dRender(now){
  const S=GLX.S,Gm=S&&S.G;if(!Gm)return;
  const scr=Gm.screen||'';
  if(scr!=='fight'){
+  GLX.lastNow=0;
   if(GLX.active&&GLX.active.length){
-   for(const e of GLX.active)GLX.scene.remove(e.rig.root);
+   for(const e of GLX.active){glDisposeRig(e.rig);if(GLX.entries.get(e.f)===e)GLX.entries.delete(e.f);}
    GLX.active.length=0;
   }
   if(GLX.canvas&&GLX.canvas.style.display!=='none')GLX.canvas.style.display='none';
@@ -843,31 +947,45 @@ function gl3dRender(now){
  if(GLX.pv)GLX.pv.canvas.style.display='none';
  if(GLX.canvas&&GLX.canvas.style.display==='none')GLX.canvas.style.display='block';
  const camZ=(Gm.cam&&Gm.cam.z)||1,camX=(Gm.cam&&Gm.cam.x)||0;
+ const shx=Gm.renderShakeX||0,shy=Gm.renderShakeY||0;
+ const dtG=GLX.lastNow?Math.min(.05,(now-GLX.lastNow)/1000):.016;GLX.lastNow=now;
  const next=[];
  if(Gm.f)for(const f of Gm.f){
   if(!f||!f.CH||!f.CH.is3D)continue;
   const sig=f.char+'|'+(f.pal?((f.pal.hair||'')+(f.pal.vest||'')+(f.pal.fx||'')+(f.pal.fx2||'')):'');
   let e=GLX.entries.get(f);
   if(!e||e.sig!==sig){
-   if(e)GLX.scene.remove(e.rig.root);
-   const rig=glCreateRig(f.CH.is3D,f.pal||f.CH.pal);e={rig:rig,sig:sig};GLX.entries.set(f,e);
+   if(e)glDisposeRig(e.rig);
+   const rig=glCreateRig(f.CH.is3D,f.pal||f.CH.pal);e={rig:rig,sig:sig,f:f};GLX.entries.set(f,e);
   }
+  if(f.CH.is3D==='divine'&&GLX.gltf&&e.rig.kind!=='divine-gltf'){const gr=glCreateGltfRig(f.pal||f.CH.pal);if(gr){glDisposeRig(e.rig);e.rig=gr;}}
   if(next.indexOf(e)<0){next.push(e);if(e.rig.root.parent!==GLX.scene)GLX.scene.add(e.rig.root);}
-  glAnimateRig(e.rig,f,now);
+  if(e.rig.kind==='divine-gltf')glAnimateGltfRig(e.rig,f,now,(Gm.paused||Gm.freeze||Gm.hitstop>0)?0:dtG);
+  else glAnimateRig(e.rig,f,now);
   const sc=(f.CH.scale||1)*(f.pscale||1)*camZ*GUNIT;
-  const sx=GW/2+((f.x||0)-camX)*camZ;
-  const sy=430+((S.GROUND||0)+(f.y||0)-430)*camZ;
+  const sx=GW/2+shx+((f.x||0)-camX)*camZ;
+  const sy=430+shy+((S.GROUND||0)+(f.y||0)-430)*camZ;
   e.rig.root.position.set(sx-GW/2,GH/2-sy,0);
   e.rig.root.scale.setScalar(sc);
   e.rig.root.visible=true;
  }
- for(const e of GLX.active){if(next.indexOf(e)<0)GLX.scene.remove(e.rig.root);}
+ for(const e of GLX.active){if(next.indexOf(e)<0){if(GLX.entries.get(e.f)===e)GLX.entries.delete(e.f);glDisposeRig(e.rig);}}
  GLX.active=next;
+ /* Adaptive quality: if the 3D layer misses the frame budget, fall back to 1× render scale. */
+ GLX.perf=GLX.perf||{last:0,acc:0,n:0,low:false};
+ const pf=GLX.perf;
+ if(pf.last){const dd=now-pf.last;if(dd>0&&dd<150){pf.acc+=dd;pf.n++;}}
+ pf.last=now;
+ if(!pf.low&&pf.n>=75&&pf.acc/pf.n>27){pf.low=true;try{GLX.renderer.setPixelRatio(1);GLX.renderer.setSize(GW,GH,false);}catch(e){}}
  GLX.renderer.clear();
  if(next.length)GLX.renderer.render(GLX.scene,GLX.camera);
 }
 window.gl3dInit=gl3dInit;
 window.gl3dHandlesFighter=gl3dHandlesFighter;
 window.gl3dRender=gl3dRender;
-window.gl3dState=function(){return {ready:GLX.ready,active:GLX.active.length,bad:GLX.bad,three:T&&T.REVISION,pv:!!GLX.pv};};
+window.gl3dState=function(){
+ let skinned=0;
+ try{for(const e of GLX.active)e.rig.root.traverse(o=>{if(o.isSkinnedMesh&&!(o.parent&&o.parent.isSkinnedMesh))skinned++;});}catch(err){}
+ return {ready:GLX.ready,active:GLX.active.length,bad:GLX.bad,three:T&&T.REVISION,pv:!!GLX.pv,lowQuality:!!(GLX.perf&&GLX.perf.low),gltf:GLX.gltfStatus||'none',gltfClips:GLX.gltf?GLX.gltf.animations.map(a=>a.name):[],kinds:GLX.active.map(e=>e.rig&&e.rig.kind),skinned};
+};
 })();

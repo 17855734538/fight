@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>街头烈拳 STREET FURY · VER 18.0 · 星穹降临</title>
+<title>街头烈拳 STREET FURY · VER 19.0 · 星穹再铸</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%230d0b22'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23ffd166'%3ESF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three-shim.js"}}</script>
 </head>
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand">街头烈拳<span>STREET FURY · VER 18.0 · 星穹降临</span></div>
+    <div class="brand">街头烈拳<span>STREET FURY · VER 19.0 · 星穹再铸</span></div>
     <div class="top-actions">
       <button class="tbtn" id="btnStoryTop">🐉 世界观</button>
       <button class="tbtn" id="btnAchTop">🎖️ 成就</button>
@@ -24,6 +26,7 @@
   <main id="stageWrap">
     <div id="stage">
       <canvas id="game" width="1280" height="720"></canvas>
+      <canvas id="hudCanvas" width="1280" height="720"></canvas>
       <div id="grain"></div>
       <div id="scanlines"></div>
       <div id="toasts"></div>
@@ -39,13 +42,13 @@
         </div>
         <div class="tf-layout">
           <aside class="tf-brand">
-            <div class="tf-kicker anim-1"><i></i>星穹降临<span>VER 18.0</span></div>
+            <div class="tf-kicker anim-1"><i></i>星穹再铸<span>VER 19.0</span></div>
             <div class="tf-logo-wrap">
               <h1 class="tf-logo anim-1" aria-label="街头烈拳"><span>街头</span><span>烈拳</span></h1>
               <div class="tf-logo-en anim-2">STREET <b>FURY</b></div>
               <div class="tf-logo-sub anim-2"><i></i>DRAGON &amp; TIGER<i></i></div>
             </div>
-            <p class="tf-tagline anim-2">龙虎的拳意燃遍霓虹街头，<br>马德拉的孩子把足球踢成了<strong>必杀奥义</strong>。<br><span style="color:#ffd9a0">群芳再临 · 星穹降临</span>：六位女主焕新，3D 女武神「瑶光」与神威重临。</p>
+            <p class="tf-tagline anim-2">龙虎的拳意燃遍霓虹街头，<br>马德拉的孩子把足球踢成了<strong>必杀奥义</strong>。<br><span style="color:#ffd9a0">星穹再铸</span>：Blender 重铸神威真身，Xbox 手柄参战。</p>
             <div class="tf-feature anim-3">
               <div class="tf-feature-top"><span>本期主打 <i>/</i> FEATURED FIGHTER</span><b>07</b></div>
               <div class="tf-feature-main">
@@ -119,7 +122,7 @@
         </div>
         <div class="tf-footer">
           <div class="tf-foot-keys"><span><kbd>A</kbd><kbd>D</kbd> 移动</span><span><kbd>W</kbd> 跳跃</span><span><kbd>S</kbd> 下蹲</span><span><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> 轻 / 中 / 重</span><span><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd> 武技 · 爆发</span><span><kbd>F11</kbd> 全屏</span></div>
-          <div class="tf-foot-brand"><i></i>STREET FURY <b>18.0</b><em>星穹降临 · THREE.JS CHARACTER PACK</em></div>
+          <div class="tf-foot-brand"><i></i>STREET FURY <b>19.0</b><em>星穹再铸 · THREE.JS + BLENDER PACK</em></div>
         </div>
       </section>
 
@@ -314,7 +317,7 @@
       <!-- ============ 招式表 ============ -->
       <section class="screen overlay" id="scrGuide">
         <div class="guide-panel">
-          <div class="guide-head"><h2>招式表<span>COMMAND LIST · VER 18.0</span></h2><button class="xclose" id="btnGuideClose">✕</button></div>
+          <div class="guide-head"><h2>招式表<span>COMMAND LIST · VER 19.0</span></h2><button class="xclose" id="btnGuideClose">✕</button></div>
           <div class="gbody">
             <div class="g-tab" id="gTab">
               <button class="on" data-pane="gKeys">基础 · 键位</button>
@@ -386,7 +389,8 @@
             </div>
 
             <div class="g-pane" id="gMech">
-              <div class="g-sec wide hot"><h3>VER 18.0 · 四十七位斗士专属特技</h3><p>每位斗士都拥有独立的<b>特技特性</b>：爆炸 / 落雷追斩 / 穿透剑气 / 冻结控场 / 花瓣分裂 / 地裂震波 / 破气 / 追踪灵符 / 锁链拉近 / 星屑追踪 / 龙威碾压 / 落墨减速 / 磁极爆裂 / 节拍强化 / 缠绕禁足 / 镜像回收 / 罪印审判 / <b>残影复刻 / 灼烧引爆 / 潮汐涨落 / 机关兽 / 命运骰 / 时停回溯</b>，VER 10 的 <b>满月箭 / 盾反 / 延时炸弹 / 杀意修罗 / 鲲鹏化形 / 神威神域</b>，VER 11 的 <b>雷印 / 寒霜 / 灼羽 / 星甲 / 幽冥 / 剑意</b>，VER 12 的 <b>酒意（中国之龙·许文乐）/ 虎意（中国之虎·许乐）/ 蓄气 / 蜂毒 / 炎狱 / 磐石</b>，VER 13 的 <b>球王（C.Ronaldo：C字弧线球 / 暴力头球 / Siuuu 信仰之跃 / 隐藏奥义·世界进球先生）</b>，VER 14 的 <b>龙·龙魂觉醒（龙的传人-许文磊）</b>，VER 17 的 <b>千樱印 / 星轨十二宫 / 万藤花牢 / 朔望潮汐 / 月相朔望 / 霜华冰晶 / 夜蔷薇契约</b>，以及 VER 18 全新 <b>3D 真身技术</b>：<b>神化·许文磊</b> 以 Three.js 重建六翼神龙、神环、神剑、披风与神威阶段；新 3D 无双角色 <b>瑶光·星穹裁决者</b> 携星穹双枪与星翼降临，专属 <b>星穹印记</b> 满 3 枚引爆星穹裁决。角色选择界面与三套 HUD 都会实时提示特性层数。</p></div>
+              <div class="g-sec wide hot"><h3>VER 19.0 · 四十七位斗士专属特技</h3><p>每位斗士都拥有独立的<b>特技特性</b>：爆炸 / 落雷追斩 / 穿透剑气 / 冻结控场 / 花瓣分裂 / 地裂震波 / 破气 / 追踪灵符 / 锁链拉近 / 星屑追踪 / 龙威碾压 / 落墨减速 / 磁极爆裂 / 节拍强化 / 缠绕禁足 / 镜像回收 / 罪印审判 / <b>残影复刻 / 灼烧引爆 / 潮汐涨落 / 机关兽 / 命运骰 / 时停回溯</b>，VER 10 的 <b>满月箭 / 盾反 / 延时炸弹 / 杀意修罗 / 鲲鹏化形 / 神威神域</b>，VER 11 的 <b>雷印 / 寒霜 / 灼羽 / 星甲 / 幽冥 / 剑意</b>，VER 12 的 <b>酒意（中国之龙·许文乐）/ 虎意（中国之虎·许乐）/ 蓄气 / 蜂毒 / 炎狱 / 磐石</b>，VER 13 的 <b>球王（C.Ronaldo：C字弧线球 / 暴力头球 / Siuuu 信仰之跃 / 隐藏奥义·世界进球先生）</b>，VER 14 的 <b>龙·龙魂觉醒（龙的传人-许文磊）</b>，VER 17 的 <b>千樱印 / 星轨十二宫 / 万藤花牢 / 朔望潮汐 / 月相朔望 / 霜华冰晶 / 夜蔷薇契约</b>，以及 VER 18 的 <b>3D 真身技术</b>：<b>神化·许文磊</b> 以 Three.js 重建六翼神龙、神环、神剑、披风与神威阶段；新 3D 无双角色 <b>瑶光·星穹裁决者</b> 携星穹双枪与星翼降临，专属 <b>星穹印记</b> 满 3 枚引爆星穹裁决。VER 19：<b>Blender 5.2 重铸神化·许文磊</b>为 glTF 蒙皮模型（SkinnedMesh、23 骨骼、8 个动作剪辑、卡通渐变与描边）；新增最近使用、稀有度/定位筛选、选人面板内嵌招式表、Xbox 手柄支持与独立 HUD 合成层。角色选择界面与三套 HUD 都会实时提示特性层数。</p></div>
+              <div class="g-sec wide hot"><h3>VER 19.0 · 选人工具 / 手柄 / 3D 合成</h3><p><b>选人</b>：名册上方可按稀有度与定位筛选；最近使用会记住最多 10 名斗士；预览面板内直接展开当前角色的必杀、指令招式、机制与连携。<b>Xbox 手柄</b>：A 跳/确认、B 轻/返回、X 中、Y 重、LB 武技、RB EX、LT 爆发、RT 奥义、Start 暂停/下一步、View 看招式。<b>HUD</b>：独立画布位于 WebGL 3D 层之上；3D 模型跟随镜头震动；换装/退场会释放几何与材质，低帧率自动降采样。</p></div>
               <div class="g-sec wide"><h3>稀有度分级（按强度）</h3><p>全部 47 名斗士按强度分为 <b style="color:#8fa3c8">勇者</b> / <b style="color:#c77dff">史诗</b> / <b style="color:#ffd166">传说</b> / <b style="color:#ff4d6d">无双</b> / <b style="color:#ff7ab8">珍品</b> 五级，选人格子与 HUD 名称旁均显示级别徽章。隐藏的<b>无双级「神化·许文磊」</b>需以完全体·许文磊击败创世神·许文磊后解锁。VER 14 新增常驻无双级 <b>龙的传人-许文磊</b>，VER 15「无双再铸」追加第三皮肤与专属天幕。VER 17「群芳再临」：<b>绯樱 / 星璃 / 青藤 / 潮 / 弦月 / 冷月</b> 六位女主角全面换装——2.5D 漫画建模、沙漏身形、专属发型发饰与三段皮肤，并追加千樱印 / 星轨十二宫 / 万藤花牢 / 朔望潮汐 / 月相满月 / 霜华冰晶机制；<b>C.Ronaldo</b> 年轻化重塑发型、追加皇马罗与曼联罗；<b>龙的传人-许文磊</b> 追加皇帝与帝国元帅；新珍品级 <b>姝</b> 登场。VER 18「星穹降临」：<b>Three.js 真三维角色层</b>启用；<b>神化·许文磊</b> 重建为六翼神龙 3D 真身；新 3D 无双角色 <b>瑶光·星穹裁决者</b> 登场，3 套星穹皮肤与星穹印记机制。3D 不可用时自动回退至原 2D 建模。</p></div>
               <div class="g-sec wide"><h3>皮肤系统 SKIN（彻底换色 + 专属特色）</h3><p>先选英雄，再在预览区下方点选皮肤：<b>原皮 + 2 套专属皮肤</b>。每套皮肤都会彻底更换发色、服装底色、裤装、手套、靴子、金属件、特效与光晕配色，并拥有<b>专属特色特性</b>（如烈焰余烬附加灼烧、静电充能回奥义、疾风步加速、嗜血吸血、黄金开场 +22 奥义、星辉护佑减伤等）。</p></div>
               <div class="g-sec wide"><h3>3v3 规则与三套对战 UI</h3><p>所有 3v3 模式（组队赛 / 拳皇之路 / 3v3 锦标赛）<b>每小局 BO1</b>：一对决胜负即换人，胜方继承当前体力与斗气并小回 10%，先胜 3 人者赢下整场。<br>对战界面顶部「UI: 经典 / UI: 卡通 / UI: 赛博」按钮可循环切换三套 HUD（第一套经典街机 / 第二套卡通风（已修复状态与被动说明文字重叠） / 第三套赛博朋克风），选人界面「更多设置」里也可切换。</p></div>
@@ -441,6 +445,10 @@
 <script src="beauties.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="gl3d.js"></script>
+<script src="src/core/plugin-bus.js"></script>
 <script src="engine.js"></script>
+<script src="src/features/select-tools.js"></script>
+<script src="src/input/gamepad.js"></script>
+<script src="src/main.js"></script>
 </body>
 </html>

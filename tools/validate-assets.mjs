@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import validator from 'gltf-validator';
+const file = path.resolve(process.argv[2] || 'assets/divine_xu.glb');
+const bytes = new Uint8Array(fs.readFileSync(file));
+const r = await validator.validateBytes(bytes, { uri: path.basename(file), maxIssues: 100 });
+const summary = { file: path.basename(file), bytes: bytes.length, errors: r.issues.numErrors, warnings: r.issues.numWarnings, infos: r.issues.numInfos, hints: r.issues.numHints, meshes: r.info.meshes, animations: r.info.animations, skins: r.info.skins };
+console.log(JSON.stringify(summary, null, 2));
+for (const m of r.issues.messages.slice(0, 12)) console.log(m.severity, m.code, m.message, m.pointer);
+process.exit(r.issues.numErrors ? 1 : 0);
