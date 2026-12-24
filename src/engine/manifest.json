@@ -1,0 +1,28 @@
+{
+  "generatedFrom": "engine.js",
+  "sha256": "1cd6f92ce8f72ca3305fd9322b37428a3d6d84a1f609affa329d3038cb4c602d",
+  "parts": [
+    "00-entry-audio.js",
+    "01-input.js",
+    "02-poses-moves.js",
+    "03-fx.js",
+    "04-stages.js",
+    "05-fighter.js",
+    "06-drawing.js",
+    "07-kits.js",
+    "08-super-arts.js",
+    "09-models-head.js",
+    "10-cr7.js",
+    "11-projectiles.js",
+    "12-ai.js",
+    "13-combat.js",
+    "14-rounds.js",
+    "15-tournament.js",
+    "16-achievements.js",
+    "17-simulation.js",
+    "18-render.js",
+    "19-ui.js",
+    "20-title-stats.js",
+    "21-loop.js"
+  ]
+}
